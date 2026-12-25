@@ -1,0 +1,6 @@
+{
+  "name": "ملحمة المعبد العائم",
+  "description": "لعبة دنجن آر بي جي ثلاثية الأبعاد بالعربية: ثلاث دنجنات، زعماء أسطوريون بمراحل متعددة، بلدة عائمة حيّة، حدّاد وتاجر ومهام، وخمسة أنواع أسلحة بقدرات خاصة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
