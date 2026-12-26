@@ -471,6 +471,7 @@
 .r2 { border-color: rgba(74, 168, 255, 0.8); }
 .r3 { border-color: rgba(255, 210, 63, 0.9); }
 .r4 { border-color: #ff475a; box-shadow: 0 0 12px rgba(255, 59, 78, 0.35); }
+.r5 { border-color: #c86bff; box-shadow: 0 0 14px rgba(200, 107, 255, 0.45), inset 0 0 10px rgba(200, 107, 255, 0.18); }
 
 .slots {
   display: grid;
@@ -501,6 +502,7 @@
 .tier-blue { color: #59b4ff; }
 .tier-gold { color: #ffd23f; }
 .tier-red { color: #ff5465; }
+.tier-mythic { color: #d68cff; text-shadow: 0 0 8px rgba(200, 107, 255, 0.45); }
 
 .stat {
   display: flex;
@@ -870,11 +872,21 @@
   margin-bottom: 3px;
 }
 .btrack {
+  position: relative;
   height: 16px;
   background: rgba(0, 0, 0, 0.72);
   border-radius: 9px;
   overflow: hidden;
   border: 1px solid rgba(255, 215, 106, 0.45);
+}
+.btrack::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent calc(33.33% - 1px), rgba(255, 255, 255, 0.42) 33.33%, rgba(255, 255, 255, 0.42) calc(33.33% + 1px), transparent calc(33.33% + 1px)),
+    linear-gradient(90deg, transparent calc(66.66% - 1px), rgba(255, 255, 255, 0.42) 66.66%, rgba(255, 255, 255, 0.42) calc(66.66% + 1px), transparent calc(66.66% + 1px));
 }
 #bossfill {
   height: 100%;

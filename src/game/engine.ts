@@ -35,20 +35,21 @@ function lightBudget(dt) {
   // مبدأ ثابت: إذا الأضواء أقل من K نضيف أضواء خاملة كي لا يتغير عدد الأضواء ويعاد تجميع الشيدر
 }
 // ================= البيانات =================
-const HAIR = ['حليق', 'قصير', 'طويل', 'مربوط'];
-const HAIRC = [0x1a1209, 0x5b3a1e, 0xc9a227, 0xb03030, 0xe8e8e8, 0x3a5fcf];
-const SKIN = [0xffe0c4, 0xf1c27d, 0xd9a066, 0xa86b3c, 0x6b4226];
-const CLOTH = ['فارس الفولاذ', 'محارب الظل', 'فارس الصحراء'];
-const CAPEC = [0xc0392b, 0x2e5bff, 0x1e8e4e, 0x8e44ad, 0x222222, 0xe0a800];
+const HAIR = ['تاج المعبد', 'قرون السماء', 'هلال الأركان', 'ريشة الفجر'];
+const HAIRC = [0x2a3d66, 0x7a2e38, 0xd8b24a, 0x267a64, 0xdde6f2, 0x563e8a];
+const SKIN = [0xf2efe6, 0xe2d8c5, 0xc8c2d6, 0x8f98ad, 0x3a3e52];
+const CLOTH = ['حارس المعبد', 'فارس الظل', 'محارب الشمس'];
+const CAPEC = [0x3ce8ff, 0xff5a6e, 0x45f0a8, 0xb870ff, 0xffb830, 0xffffff];
 const QUALITY = ['خفيفة جدًا', 'متوازنة', 'عالية'];
 
-// الندرة: أبيض ← أخضر ← أزرق ← ذهبي ← أحمر (الأقوى)
+// الندرة: أبيض ← أخضر ← أزرق ← ذهبي ← أحمر ← خرافي (الأقوى)
 const RAR = [
-  { n: 'عادي', cls: 'tier-white', col: 0xf2f2f2, hex: '#f2f2f2', mul: 1, w: 60 },
-  { n: 'غير شائع', cls: 'tier-green', col: 0x5be37a, hex: '#5be37a', mul: 1.35, w: 25 },
-  { n: 'نادر', cls: 'tier-blue', col: 0x4aa8ff, hex: '#4aa8ff', mul: 1.8, w: 11 },
-  { n: 'ملحمي', cls: 'tier-gold', col: 0xffd23f, hex: '#ffd23f', mul: 2.4, w: 3.5 },
-  { n: 'أسطوري', cls: 'tier-red', col: 0xff3b4e, hex: '#ff3b4e', mul: 3.2, w: .5 }
+  { n: 'عادي', cls: 'tier-white', col: 0xf2f2f2, hex: '#f2f2f2', mul: 1, w: 56 },
+  { n: 'غير شائع', cls: 'tier-green', col: 0x5be37a, hex: '#5be37a', mul: 1.35, w: 24 },
+  { n: 'نادر', cls: 'tier-blue', col: 0x4aa8ff, hex: '#4aa8ff', mul: 1.85, w: 12 },
+  { n: 'ملحمي', cls: 'tier-gold', col: 0xffd23f, hex: '#ffd23f', mul: 2.5, w: 5.5 },
+  { n: 'أسطوري', cls: 'tier-red', col: 0xff3b4e, hex: '#ff3b4e', mul: 3.4, w: 2.0 },
+  { n: 'خرافي', cls: 'tier-mythic', col: 0xc86bff, hex: '#c86bff', mul: 4.5, w: .5 }
 ];
 const TIERS = RAR;
 
@@ -58,7 +59,8 @@ const WT = {
   dagger: { name: 'خنجر', icon: '🗡️', base: 7, rate: .26, reach: 2.1, dot: .1, combo: [1, 1, 1.8], fin: 'none', crit: .2, desc: 'سريع جدًا بضربات حرجة عالية', sp: { name: 'قفزة الظل', cd: 5, desc: 'اندفاع سريع عبر الأعداء مع حصانة قصيرة' } },
   axe: { name: 'فأس', icon: '🪓', base: 18, rate: .62, reach: 3.0, dot: -.35, combo: [1, 1.2, 2.0], fin: 'ring', desc: 'ضربات واسعة تصيب من حولك', sp: { name: 'دوّامة الغضب', cd: 9, desc: 'تدور وتقطع كل من حولك لعدة ثوانٍ' } },
   spear: { name: 'رمح', icon: '🔱', base: 11, rate: .5, reach: 4.4, dot: .7, combo: [1, 1, 1.8], fin: 'line', desc: 'مدى طويل وطعنات مستقيمة', sp: { name: 'طعنة البرق', cd: 8, desc: 'طعنة طويلة بصاعقة تخترق الصف كله' } },
-  hammer: { name: 'مطرقة', icon: '🔨', base: 26, rate: .85, reach: 2.9, dot: -.1, combo: [1, 1.15, 1.8], fin: 'quake', desc: 'بطيئة وساحقة وتُصعق بها الأعداء', sp: { name: 'زلزال', cd: 12, desc: 'ضربة أرضية تصعق كل من حولك' } }
+  hammer: { name: 'مطرقة', icon: '🔨', base: 26, rate: .85, reach: 2.9, dot: -.1, combo: [1, 1.15, 1.8], fin: 'quake', desc: 'بطيئة وساحقة وتُصعق بها الأعداء', sp: { name: 'زلزال', cd: 12, desc: 'ضربة أرضية تصعق كل من حولك' } },
+  staff: { name: 'عصا سحرية', icon: '🪄', base: 14, rate: .48, reach: 14.5, dot: .4, combo: [1, 1.2, 2.1], fin: 'nova', crit: .12, desc: 'تقذف كرات سحرية من بعيد وتفجّر هالة أركانية', sp: { name: 'انفجار النجوم', cd: 8, desc: 'صاعقة نجمية تسقط 5 كرات حولك وتبطئ الأعداء' } }
 };
 const AFX = {
   burn: { n: '🔥 حرق', d: 'تشعل الأعداء' },
@@ -77,6 +79,7 @@ const NAMES = {
   sword: ['الفجر', 'الحارس', 'الشفق', 'الصقر', 'القدر'], dagger: ['الظل', 'الأفعى', 'الهمس', 'العقرب', 'الليل'],
   axe: ['الجلاد', 'الدب', 'العاصفة', 'الغضب', 'الجبل'], spear: ['الريح', 'النسر', 'الرعد', 'السماء', 'القنّاص'],
   hammer: ['الجبّار', 'الزلزال', 'الصخر', 'الحدّاد', 'الطود'],
+  staff: ['النجوم', 'السديم', 'الفجر الأركاني', 'الشهاب', 'البُعد'],
   armor: ['درع الحارس', 'درع الفولاذ', 'درع التنين', 'درع الظلال', 'درع الفارس'],
   amulet: ['تميمة الحظ', 'قلادة الصقر', 'تميمة اللهب', 'قلادة القمر'],
   boots: ['حذاء الريح', 'خفّ الظل', 'حذاء الفهد', 'حذاء الصحراء']
@@ -85,14 +88,14 @@ const NAMES = {
 // الدنجنات الثلاثة، كل واحد له أجواء وأعداء وزعيم نهائي فريد
 const DUN = [
   { name: 'المعبد المهجور', icon: '🏛️', biome: 0, mat: 0, rec: 1, mult: 1, col: '#a070ff', pcol: 0xa070ff,
-    desc: 'معبد قديم سقط من السماء، يسكنه جنود لا يموتون.', enemies: ['skeleton', 'zombie', 'spider'], hazard: null,
-    boss: { type: 'king', name: 'ملك الهياكل', title: 'سيّد المعبد الملعون', hp: 2600, dmg: 40, gold: 600, r: 2.4 } },
+    desc: 'معبد قديم سقط من السماء، تسكنه فرسان الموت والأرواح الهائمة.', enemies: ['skeleton', 'zombie', 'spider', 'wisp', 'knight'], hazard: null,
+    boss: { type: 'king', name: 'ملك الهياكل', title: 'سيّد المعبد الملعون', hp: 2800, dmg: 42, gold: 650, r: 2.5 } },
   { name: 'الغابة الملعونة', icon: '🌲', biome: 1, mat: 1, rec: 8, mult: 3, col: '#5cffa0', pcol: 0x5cff9a,
-    desc: 'أحراش مظلمة ومستنقعات سامة، تجوبها وحوش جائعة.', enemies: ['wolf', 'spider', 'zombie'], hazard: 'poison',
-    boss: { type: 'dino', name: 'مفترس الأحراش', title: 'ملك الغابة المدرّع', hp: 6000, dmg: 52, gold: 1800, r: 3.6 } },
+    desc: 'أحراش مظلمة ومستنقعات سامة، تجوبها ذئاب وحراس الأحراش المدرّعون.', enemies: ['wolf', 'spider', 'wisp', 'knight', 'zombie'], hazard: 'poison',
+    boss: { type: 'dino', name: 'مفترس الأحراش', title: 'ملك الغابة المدرّع', hp: 6500, dmg: 54, gold: 1900, r: 3.6 } },
   { name: 'جحيم البركان', icon: '🌋', biome: 2, mat: 2, rec: 15, mult: 9, col: '#ff7a3a', pcol: 0xff6a2a,
-    desc: 'فوهة بركان حيّة، تحرسها مخلوقات من نار وصخر.', enemies: ['zombie', 'skeleton', 'wolf', 'spider'], hazard: 'lava',
-    boss: { type: 'dragon', name: 'التنين الناري', title: 'سيّد اللهب الأبدي', hp: 12000, dmg: 66, gold: 5400, r: 3.4 } }
+    desc: 'فوهة بركان حيّة، تحرسها أرواح اللهب وفرسان الحمم.', enemies: ['zombie', 'skeleton', 'knight', 'wisp', 'wolf'], hazard: 'lava',
+    boss: { type: 'dragon', name: 'التنين الناري', title: 'سيّد اللهب الأبدي', hp: 13200, dmg: 68, gold: 5800, r: 3.5 } }
 ];
 const ROOM_TYPES = ['combat', 'combat', 'combat', 'treasure', 'elite', 'survive', 'combat', 'rest', 'gauntlet', 'boss'];
 const ROOM_NAME = { combat: '⚔️ قتال', treasure: '💰 غرفة الكنز', elite: '⭐ حارس النخبة', survive: '⏱️ نجاة', rest: '💧 واحة راحة', gauntlet: '🔥 الاختبار', boss: '👑 الزعيم' };
@@ -165,30 +168,33 @@ renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.shadowMap.enabled = false;
 renderer.shadowMap.type = THREE.PCFShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.1;
+renderer.toneMappingExposure = 1.18;
 mountEl.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(62, innerWidth / innerHeight, .15, 360);
+const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, .15, 360);
 let _contextLost = false;
 _on(renderer.domElement, 'webglcontextlost', e => { e.preventDefault(); _contextLost = true; });
 _on(renderer.domElement, 'webglcontextrestored', () => { _contextLost = false; });
 
-function skyTex(cols = ['#150c45', '#5d3490', '#ff8a5a', '#ffd08a']) {
-  const c = document.createElement('canvas'); c.width = 2; c.height = 128;
-  const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 128);
-  g.addColorStop(0, cols[0]); g.addColorStop(.5, cols[1]); g.addColorStop(.85, cols[2]); g.addColorStop(1, cols[3]);
-  x.fillStyle = g; x.fillRect(0, 0, 2, 128);
+function skyTex(cols = ['#0c0728', '#331d6b', '#d96f58', '#ffdca2']) {
+  const c = document.createElement('canvas'); c.width = 4; c.height = 256;
+  const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 256);
+  g.addColorStop(0, cols[0]); g.addColorStop(.38, cols[1]); g.addColorStop(.72, cols[2]); g.addColorStop(1, cols[3]);
+  x.fillStyle = g; x.fillRect(0, 0, 4, 256);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 scene.background = skyTex();
-scene.fog = new THREE.Fog(0x6a3a9c, 110, 280);
+scene.fog = new THREE.Fog(0x6a3a9c, 120, 300);
 
-const hemi = new THREE.HemisphereLight(0xdbd4ff, 0x4a3d58, 1.15); scene.add(hemi);
-const sun = new THREE.DirectionalLight(0xffe6c4, 1.35);
-sun.position.set(25, 45, 15); sun.castShadow = false;
-sun.shadow.camera.left = -32; sun.shadow.camera.right = 32; sun.shadow.camera.top = 32; sun.shadow.camera.bottom = -32; sun.shadow.camera.far = 110;
+const hemi = new THREE.HemisphereLight(0xe4ecff, 0x3b2d56, 1.24); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xfff1d4, 1.52);
+sun.position.set(28, 48, 22); sun.castShadow = false;
+sun.shadow.camera.left = -30; sun.shadow.camera.right = 30; sun.shadow.camera.top = 30; sun.shadow.camera.bottom = -30; sun.shadow.camera.far = 110;
 sun.shadow.mapSize.set(1024, 1024); sun.shadow.bias = -.0005;
 scene.add(sun);
+const rimLight = new THREE.DirectionalLight(0x8ac4ff, 0.85);
+rimLight.position.set(-26, 22, -30); rimLight.castShadow = false;
+scene.add(rimLight);
 
 function applyQuality() {
   const q = S.set.quality;
@@ -207,9 +213,10 @@ _on(window, 'resize', () => { camera.aspect = innerWidth / innerHeight; camera.u
 
 // ================= أدوات البناء (خامات خفيفة وسريعة) =================
 function mat(c, o = {}) {
-  const isShiny = !!o.shiny || (o.m !== undefined && o.m >= .55 && !o.flat);
+  const isShiny = !!o.shiny || (o.m !== undefined && o.m >= .5 && !o.flat);
   const cfg = { color: c, emissive: o.e ?? 0x000000, emissiveIntensity: o.ei ?? 1, flatShading: !!o.flat, side: o.side || THREE.FrontSide, transparent: !!o.tr, opacity: o.op ?? 1 };
-  const m = isShiny ? new THREE.MeshPhongMaterial({ ...cfg, shininess: o.sh ?? 72, specular: o.sp ?? 0x888899 }) : new THREE.MeshLambertMaterial(cfg);
+  if (o.map) cfg.map = o.map;
+  const m = isShiny ? new THREE.MeshPhongMaterial({ ...cfg, shininess: o.sh ?? 82, specular: o.sp ?? 0x99aabb }) : new THREE.MeshLambertMaterial(cfg);
   if (o.e !== undefined) m.userData.flash = false;
   return m;
 }
@@ -218,6 +225,78 @@ const sph = (r, w = 10, h = 8) => new THREE.SphereGeometry(r, Math.min(w, 12), M
 const cap = (r, l) => new THREE.CapsuleGeometry(r, l, 3, 8);
 const cyl = (rt, rb2, h, s = 10) => new THREE.CylinderGeometry(rt, rb2, h, Math.min(s, 14));
 const cone = (r, h, s = 9) => new THREE.ConeGeometry(r, h, Math.min(s, 12));
+const _faceTexCache = {};
+function animeFaceTex(skinHex, eyeHex, style = 'hero', blink = false) {
+  const key = `${skinHex}_${eyeHex}_${style}_${blink ? 1 : 0}_v3`;
+  if (_faceTexCache[key]) return _faceTexCache[key];
+  const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+  const x = c.getContext('2d');
+  const skinC = '#' + skinHex.toString(16).padStart(6, '0');
+  const eyeC = '#' + eyeHex.toString(16).padStart(6, '0');
+  x.fillStyle = skinC; x.fillRect(0, 0, 256, 256);
+  // إضاءة وجه أنمي صافية ونقية
+  const fg = x.createLinearGradient(0, 0, 0, 256);
+  fg.addColorStop(0, 'rgba(30,18,38,0.08)'); fg.addColorStop(0.28, 'rgba(255,252,248,0.06)'); fg.addColorStop(0.84, 'rgba(0,0,0,0)'); fg.addColorStop(1, 'rgba(65,30,30,0.07)');
+  x.fillStyle = fg; x.fillRect(0, 0, 256, 256);
+  // حمرة وجنتين خفيفة
+  for (const cx of [62, 194]) {
+    const bg = x.createRadialGradient(cx, 152, 2, cx, 152, 26);
+    bg.addColorStop(0, 'rgba(235,105,115,0.22)'); bg.addColorStop(1, 'rgba(235,105,115,0)');
+    x.fillStyle = bg; x.beginPath(); x.arc(cx, 152, 26, 0, TAU); x.fill();
+  }
+  const drawEye = (cx, flip) => {
+    x.save(); x.translate(cx, 122); if (flip) x.scale(-1, 1);
+    if (blink) {
+      x.strokeStyle = '#181426'; x.lineWidth = 8; x.lineCap = 'round';
+      x.beginPath(); x.moveTo(-29, 4); x.quadraticCurveTo(0, 12, 29, 2); x.stroke();
+    } else {
+      // بياض عين أنمي واضح وكبير ومضيء
+      x.fillStyle = '#fcfdff';
+      x.beginPath(); x.moveTo(-31, -9); x.quadraticCurveTo(0, -31, 31, -4); x.quadraticCurveTo(6, 25, -30, 11); x.closePath(); x.fill();
+      x.fillStyle = 'rgba(55,60,110,0.14)';
+      x.beginPath(); x.moveTo(-29, -9); x.quadraticCurveTo(0, -29, 29, -4); x.quadraticCurveTo(0, -14, -29, -2); x.closePath(); x.fill();
+      // قزحية أنمي لامعة متعددة الطبقات
+      const ig = x.createLinearGradient(0, -22, 0, 20);
+      ig.addColorStop(0, '#0f1328'); ig.addColorStop(0.28, eyeC); ig.addColorStop(0.75, eyeC); ig.addColorStop(1, '#ffffff');
+      x.fillStyle = ig;
+      x.beginPath(); x.ellipse(1, 1, 18, 19, 0, 0, TAU); x.fill();
+      x.strokeStyle = 'rgba(10,12,26,0.72)'; x.lineWidth = 2.6;
+      x.beginPath(); x.ellipse(1, 1, 18, 19, 0, 0, TAU); x.stroke();
+      // بؤبؤ ولمعة سفلية
+      x.fillStyle = '#0c0d1c';
+      x.beginPath(); x.ellipse(1, -1.5, 7.5, 9, 0, 0, TAU); x.fill();
+      x.fillStyle = 'rgba(255,255,255,0.68)';
+      x.beginPath(); x.arc(1.5, 11, 8, Math.PI * .15, Math.PI * .85); x.fill();
+      // لمعتان أنمي ناصعتان
+      x.fillStyle = '#ffffff';
+      x.beginPath(); x.arc(-7, -9, 5.6, 0, TAU); x.fill();
+      x.beginPath(); x.arc(8, 7, 3.1, 0, TAU); x.fill();
+      // رموش علوية حادة
+      x.strokeStyle = '#141022'; x.lineWidth = style === 'hero' ? 8.5 : 6.5; x.lineCap = 'round';
+      x.beginPath(); x.moveTo(-33, -9); x.quadraticCurveTo(-2, -32, 33, -4); x.stroke();
+    }
+    // حاجب واثق
+    x.strokeStyle = style === 'smith' ? '#4a2e1a' : '#261c22'; x.lineWidth = style === 'smith' ? 8.5 : 5.8;
+    x.lineCap = 'round'; x.beginPath();
+    if (style === 'hero') { x.moveTo(-32, -36); x.quadraticCurveTo(-4, -41, 26, -30); }
+    else if (style === 'smith') { x.moveTo(-28, -28); x.lineTo(24, -22); }
+    else { x.moveTo(-26, -32); x.quadraticCurveTo(0, -39, 24, -30); }
+    x.stroke();
+    x.restore();
+  };
+  drawEye(82, false); drawEye(174, true);
+  // أنف وابتسامة أنمي نظيفة
+  x.strokeStyle = 'rgba(95,52,38,0.38)'; x.lineWidth = 3.2; x.lineCap = 'round';
+  x.beginPath(); x.moveTo(129, 146); x.lineTo(132, 164); x.lineTo(125, 167); x.stroke();
+  x.strokeStyle = 'rgba(92,42,38,0.82)'; x.lineWidth = 4.6; x.lineCap = 'round';
+  x.beginPath();
+  if (style === 'hero') { x.moveTo(106, 192); x.quadraticCurveTo(130, 204, 152, 190); }
+  else if (style === 'smith') { x.moveTo(106, 198); x.quadraticCurveTo(128, 190, 150, 198); }
+  else { x.moveTo(108, 194); x.quadraticCurveTo(128, 206, 148, 194); }
+  x.stroke();
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  _faceTexCache[key] = tex; return tex;
+}
 function limb(r, l, m, x, y, z) { const p = new THREE.Group(); p.position.set(x, y, z); p.add(M(cap(r, l), m, 0, -(l / 2 + r), 0)); return p; }
 const _shadowTex = (() => {
   const c = document.createElement('canvas'); c.width = 64; c.height = 64;
@@ -458,356 +537,570 @@ const sfx = {
 // ================= الشخصية =================
 function buildWeapon(item) {
   const t = item && item.type || 'sword', r = item ? item.r : 0, col = RAR[r].col, g = new THREE.Group();
-  const bm = mat(col, { r: .2, m: .8, e: col, ei: r >= 2 ? .7 : .12 }), gold = mat(0xc9a227, { m: .8, r: .3 }), wood = mat(0x4a2e1a, { r: .8 });
+  const edgeCol = r === 0 ? 0xe8f0ff : col;
+  const bm = mat(edgeCol, { shiny: true, sh: 120, sp: 0xffffff, e: col, ei: r >= 4 ? .98 : r >= 2 ? .68 : .14 });
+  const fullerM = mat(0x23283d, { shiny: true, sh: 75, sp: 0x8899cc });
+  const gold = mat(r >= 5 ? 0xf5d9ff : 0xe2b74a, { shiny: true, sh: 105, sp: 0xfff0b0, e: r >= 5 ? 0x6b28b8 : 0x000000, ei: r >= 5 ? .45 : 0 });
+  const grip = mat(0x2d1e18);
   let tipY = 1;
   const blade = (L, w, y0) => {
-    const sh = new THREE.Shape(); sh.moveTo(-w, 0); sh.lineTo(-w, L); sh.lineTo(0, L + .22); sh.lineTo(w, L); sh.lineTo(w, 0); sh.closePath();
-    const bg = new THREE.ExtrudeGeometry(sh, { depth: .025, bevelEnabled: false }); bg.translate(0, 0, -.0125);
-    return M(bg, bm, 0, y0, 0);
+    const sh = new THREE.Shape();
+    sh.moveTo(-w * .7, 0); sh.lineTo(-w, L * .2); sh.lineTo(-w * .85, L); sh.lineTo(0, L + .28);
+    sh.lineTo(w * .85, L); sh.lineTo(w, L * .2); sh.lineTo(w * .7, 0); sh.closePath();
+    const bg = new THREE.ExtrudeGeometry(sh, { depth: .028, bevelEnabled: true, bevelThickness: .009, bevelSize: .007, bevelSegments: 1 });
+    bg.translate(0, 0, -.014);
+    const bGrp = new THREE.Group();
+    bGrp.add(M(bg, bm, 0, y0, 0));
+    bGrp.add(M(new THREE.BoxGeometry(w * .36, L * .72, .05), fullerM, 0, y0 + L * .4, 0));
+    return bGrp;
   };
   if (t === 'sword') {
-    const L = .9 + r * .1, w = .05 + r * .015;
-    g.add(M(cyl(.03, .03, .3, 10), wood)); g.add(M(sph(.05), gold, 0, -.17, 0));
-    const gd = M(cap(.035, .32), gold, 0, .17, 0); gd.rotation.z = Math.PI / 2; g.add(gd);
-    g.add(blade(L, w, .2)); tipY = .2 + L + .1;
-    if (r >= 3) for (const s of [-1, 1]) { const wg = M(cone(.06, .35, 8), bm, s * .2, .2, 0); wg.rotation.z = -s * 1.2; g.add(wg); }
-    if (r === 4) for (let i = 0; i < 3; i++) g.add(M(cone(.05, .3, 8), bm, 0, .6 + i * .3, .04));
+    const L = 1.08 + r * .09, w = .058 + r * .012;
+    g.add(M(cyl(.028, .032, .34, 8), grip));
+    g.add(M(new THREE.OctahedronGeometry(.06), gold, 0, -.19, 0));
+    g.add(M(new THREE.BoxGeometry(.38, .065, .09), gold, 0, .17, 0));
+    for (const s of [-1, 1]) { const q = M(cone(.042, .16, 4), gold, s * .22, .22, 0); q.rotation.z = -s * 1.1; g.add(q); }
+    g.add(M(new THREE.OctahedronGeometry(.05), bm, 0, .17, .055));
+    g.add(blade(L, w, .2)); tipY = .2 + L + .2;
+    if (r >= 3) for (const s of [-1, 1]) { const wg = M(cone(.055, .38, 4), bm, s * .17, .25, 0); wg.rotation.z = -s * .9; g.add(wg); }
+    if (r >= 4) { const halo = M(new THREE.TorusGeometry(.2, .016, 4, 14), bm, 0, .32, 0); g.add(halo); }
+    if (r === 5) { const h2 = M(new THREE.TorusGeometry(.28, .014, 4, 16), gold, 0, .32, 0); h2.rotation.y = Math.PI / 2; g.add(h2); }
   } else if (t === 'dagger') {
-    const L = .48 + r * .05, w = .045 + r * .008;
-    g.add(M(cyl(.028, .028, .22, 10), wood)); g.add(M(sph(.04), gold, 0, -.13, 0));
-    const gd = M(cap(.03, .2), gold, 0, .13, 0); gd.rotation.z = Math.PI / 2; g.add(gd);
-    g.add(blade(L, w, .14)); tipY = .14 + L + .1;
-    if (r >= 3) { const b2 = blade(L * .6, w * .8, .14); b2.position.x = .08; b2.rotation.z = -.15; g.add(b2); }
+    const L = .54 + r * .045, w = .05 + r * .007;
+    g.add(M(cyl(.024, .028, .22, 8), grip));
+    g.add(M(new THREE.OctahedronGeometry(.045), gold, 0, -.13, 0));
+    g.add(M(new THREE.BoxGeometry(.22, .05, .075), gold, 0, .13, 0));
+    g.add(blade(L, w, .15)); tipY = .15 + L + .18;
+    if (r >= 3) { const b2 = blade(L * .64, w * .72, .14); b2.position.x = .088; b2.rotation.z = -.2; g.add(b2); }
+    if (r === 5) { const halo = M(new THREE.TorusGeometry(.16, .012, 4, 12), gold, 0, .24, 0); g.add(halo); }
   } else if (t === 'axe') {
-    g.add(M(cyl(.035, .035, 1.4, 10), wood, 0, .55, 0)); g.add(M(sph(.05), gold, 0, -.17, 0));
-    const hs = new THREE.Shape(); hs.moveTo(0, .0); hs.lineTo(.2, .08); hs.lineTo(.55 + r * .04, .3); hs.lineTo(.6 + r * .04, -.2); hs.lineTo(.2, -.12); hs.lineTo(0, -.1); hs.closePath();
-    const hg = new THREE.ExtrudeGeometry(hs, { depth: .05, bevelEnabled: false }); hg.translate(0, 0, -.025);
-    const head = M(hg, bm, .03, 1.0, 0); g.add(head);
-    if (r >= 2) { const h2 = M(hg, bm, -.03, 1.0, 0); h2.scale.x = -1; g.add(h2); }
-    g.add(M(cone(.06, .3, 8), bm, 0, 1.35, 0)); tipY = 1.4;
+    g.add(M(cyl(.034, .038, 1.5, 8), grip, 0, .56, 0));
+    g.add(M(new THREE.OctahedronGeometry(.06), gold, 0, -.19, 0));
+    const hs = new THREE.Shape();
+    hs.moveTo(0, .06); hs.lineTo(.22, .14); hs.lineTo(.58 + r * .035, .34);
+    hs.quadraticCurveTo(.72 + r * .035, .06, .6 + r * .035, -.26); hs.lineTo(.2, -.16); hs.lineTo(0, -.12); hs.closePath();
+    const hg = new THREE.ExtrudeGeometry(hs, { depth: .048, bevelEnabled: true, bevelThickness: .012, bevelSize: .008, bevelSegments: 1 });
+    hg.translate(0, 0, -.024);
+    g.add(M(hg, bm, .03, 1.04, 0));
+    if (r >= 2) { const h2 = M(hg, bm, -.03, 1.04, 0); h2.scale.x = -1; g.add(h2); }
+    g.add(M(new THREE.BoxGeometry(.12, .22, .12), gold, 0, 1.02, 0));
+    g.add(M(cone(.065, .38, 4), bm, 0, 1.38, 0)); tipY = 1.48;
+    if (r >= 4) { const halo = M(new THREE.TorusGeometry(.28, .015, 4, 14), bm, 0, 1.04, 0); g.add(halo); }
   } else if (t === 'spear') {
-    g.add(M(cyl(.03, .03, 2.1, 10), wood, 0, .75, 0)); g.add(M(sph(.05), gold, 0, -.3, 0));
-    g.add(M(cone(.09 + r * .01, .55 + r * .05, 10), bm, 0, 1.95, 0));
-    const gd = M(cap(.03, .22), gold, 0, 1.66, 0); gd.rotation.z = Math.PI / 2; g.add(gd);
-    if (r >= 3) for (const s of [-1, 1]) { const wg = M(cone(.05, .3, 8), bm, s * .13, 1.72, 0); wg.rotation.z = -s * .6; g.add(wg); }
-    tipY = 2.3;
+    g.add(M(cyl(.026, .03, 2.24, 8), grip, 0, .75, 0));
+    g.add(M(new THREE.OctahedronGeometry(.052), gold, 0, -.36, 0));
+    g.add(M(cyl(.046, .046, .16, 8), gold, 0, 1.66, 0));
+    g.add(blade(.6 + r * .05, .092 + r * .009, 1.72));
+    for (const s of [-1, 1]) { const wg = M(cone(.046, .36, 4), r >= 2 ? bm : gold, s * .11, 1.76, 0); wg.rotation.z = -s * .55; g.add(wg); }
+    if (r >= 4) { const halo = M(new THREE.TorusGeometry(.18, .014, 4, 14), bm, 0, 1.76, 0); halo.rotation.x = Math.PI / 2; g.add(halo); }
+    tipY = 2.48;
+  } else if (t === 'staff') {
+    g.add(M(cyl(.026, .032, 1.92, 8), grip, 0, .62, 0));
+    g.add(M(new THREE.OctahedronGeometry(.06), gold, 0, -.34, 0));
+    g.add(M(cyl(.055, .04, .18, 8), gold, 0, 1.46, 0));
+    for (const s of [-1, 1]) {
+      const arc = M(new THREE.TorusGeometry(.19, .022, 5, 12, Math.PI * .9), gold, s * .02, 1.74, 0);
+      arc.rotation.z = s > 0 ? -Math.PI * .45 : Math.PI * .55; g.add(arc);
+      const horn = M(cone(.034, .22, 5), gold, s * .16, 1.96, 0); horn.rotation.z = s * -.32; g.add(horn);
+    }
+    const orb = M(new THREE.OctahedronGeometry(.14 + r * .014), bm, 0, 1.76, 0);
+    orb.castShadow = false; g.add(orb);
+    const ring = M(new THREE.TorusGeometry(.26, .015, 4, 16), gold, 0, 1.76, 0);
+    ring.rotation.x = Math.PI / 2.6; g.add(ring);
+    if (r >= 4) { const r2 = M(new THREE.TorusGeometry(.34, .013, 4, 16), bm, 0, 1.76, 0); r2.rotation.y = Math.PI / 3; g.add(r2); }
+    tipY = 1.98;
   } else {
-    g.add(M(cyl(.04, .04, 1.2, 10), wood, 0, .45, 0)); g.add(M(sph(.06), gold, 0, -.17, 0));
-    const hd = M(new THREE.BoxGeometry(.55 + r * .03, .4, .4), bm, 0, 1.1, 0); g.add(hd);
-    for (const s of [-1, 1]) g.add(M(new THREE.BoxGeometry(.06, .46, .46), gold, s * .22, 1.1, 0));
-    if (r >= 3) for (const s of [-1, 1]) { const sp = M(cone(.07, .2, 8), bm, s * (.34 + r * .015), 1.1, 0); sp.rotation.z = -s * Math.PI / 2; g.add(sp); }
-    tipY = 1.4;
+    g.add(M(cyl(.038, .042, 1.28, 8), grip, 0, .48, 0));
+    g.add(M(new THREE.OctahedronGeometry(.065), gold, 0, -.18, 0));
+    g.add(M(new THREE.BoxGeometry(.58 + r * .035, .38, .38), fullerM, 0, 1.12, 0));
+    for (const s of [-1, 1]) {
+      g.add(M(new THREE.BoxGeometry(.09, .44, .44), bm, s * (.26 + r * .013), 1.12, 0));
+      g.add(M(new THREE.BoxGeometry(.04, .48, .48), gold, s * (.17), 1.12, 0));
+    }
+    if (r >= 3) for (const s of [-1, 1]) { const sp = M(cone(.075, .24, 4), bm, s * (.38 + r * .018), 1.12, 0); sp.rotation.z = -s * Math.PI / 2; g.add(sp); }
+    tipY = 1.48;
   }
   const tip = new THREE.Object3D(); tip.position.set(0, tipY, 0); g.add(tip);
-  if (r >= 2) { const light = new PL(col, [0, 0, .8, 1.3, 2.4][r], 7); light.position.set(0, tipY * .6, 0); g.add(light); }
+  if (r >= 2) { const light = new PL(col, [0, 0, .85, 1.35, 2.0, 2.5][r], 7); light.position.set(0, tipY * .65, 0); g.add(light); }
   return { g, tip };
 }
 
+// شخصية البطل الأساسية الجديدة: «حارس المعبد الأركاني» (مصممة خصيصًا لعالم المعبد العائم)
 function buildHero(look, wItem, auraN) {
   const root = new THREE.Group(), body = new THREE.Group(), inner = new THREE.Group();
   body.position.y = 1; inner.position.y = -1; body.add(inner); root.add(body);
-  const cl = look.cloth, skin = mat(SKIN[look.skin], { r: .8 }), accentC = CAPEC[look.cape] ?? 0xc0392b;
+
+  const cl = look.cloth ?? 0;
+  const energyCol = CAPEC[look.cape] ?? 0x3ce8ff;
+  const crestCol = HAIRC[look.hairColor] ?? 0xd8b24a;
+  const maskBase = SKIN[look.skin] ?? 0xf2efe6;
+
+  // ثلاثة أطياف دروع متناسقة مع المعبد العائم (بدون رداء خلفي)
   const PAL = [
-    { armor: 0x3b4861, plate: 0xb6c4db, trim: 0xf2c95c, under: 0x1e2536, boot: 0x262b38, shiny: true },   // فارس الفولاذ
-    { armor: 0x1f2136, plate: 0x35395c, trim: accentC, under: 0x141524, boot: 0x1a1826, shiny: true },    // محارب الظل
-    { armor: 0xded5c0, plate: 0xefe7d4, trim: 0xe0b248, under: 0x3e352c, boot: 0x3b2c20, shiny: false }   // فارس الصحراء
-  ][cl] || { armor: 0x3b4861, plate: 0xb6c4db, trim: 0xf2c95c, under: 0x1e2536, boot: 0x262b38, shiny: true };
+    { body: 0x243860, plate: 0xe9e6dc, trim: 0xe4b84e, dark: 0x161f36, visor: 0x0e1324 }, // حارس المعبد
+    { body: 0x2a2445, plate: 0x454a63, trim: 0xcbd4e8, dark: 0x141224, visor: 0x090814 }, // فارس الظل
+    { body: 0x7d2930, plate: 0xefe3cb, trim: 0xe6ad38, dark: 0x331b19, visor: 0x170f0e }  // محارب الشمس
+  ][cl] || { body: 0x243860, plate: 0xe9e6dc, trim: 0xe4b84e, dark: 0x161f36, visor: 0x0e1324 };
 
-  const armorM = mat(PAL.armor, { shiny: PAL.shiny, sh: 55, sp: 0x556688 });
-  const plateM = mat(PAL.plate, { shiny: PAL.shiny, sh: 85, sp: 0x99aacc });
-  const trimM = mat(PAL.trim, { shiny: true, sh: 90, sp: 0xffe6a0 });
-  const accentM = mat(accentC, { shiny: true, sh: 60, sp: 0xffffff });
-  const coreM = mat(accentC, { e: accentC, ei: 1.5 });
-  const underM = mat(PAL.under);
-  const bootM = mat(PAL.boot, { shiny: cl !== 2, sh: 35, sp: 0x555566 });
-  const strapM = mat(0x3a2518);
-  const hairM = mat(HAIRC[look.hairColor]);
-  const eyeGlowM = mat(cl === 1 ? accentC : 0x7fe8ff, { e: cl === 1 ? accentC : 0x4ad8ff, ei: 1.8 });
+  const bodyM = mat(PAL.body, { shiny: true, sh: 64, sp: 0x8ea4d6 });
+  const plateM = mat(PAL.plate, { shiny: true, sh: 96, sp: 0xffffff });
+  const maskM = mat(new THREE.Color(PAL.plate).lerp(new THREE.Color(maskBase), .55).getHex(), { shiny: true, sh: 110, sp: 0xffffff });
+  const trimM = mat(PAL.trim, { shiny: true, sh: 120, sp: 0xfff6c8 });
+  const crestM = mat(crestCol, { shiny: true, sh: 90, sp: 0xffffff });
+  const darkM = mat(PAL.dark, { shiny: true, sh: 38, sp: 0x556078 });
+  const visorM = mat(PAL.visor, { shiny: true, sh: 120, sp: 0x445577 });
+  const coreM = mat(energyCol, { e: energyCol, ei: 2.3, shiny: true });
+  const eyeM = new THREE.MeshBasicMaterial({ color: energyCol, side: THREE.DoubleSide });
 
-  // ---- الساقان الرياضيتان مع الدروع والأحذية ----
+  // دالة صفيحة مدرّعة مشطوفة حادّة الهندسة (طابع المعابد العائمة)
+  const plate = (pts, depth, bevel = .012) => {
+    const sh = new THREE.Shape();
+    sh.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i++) sh.lineTo(pts[i][0], pts[i][1]);
+    sh.closePath();
+    const g = new THREE.ExtrudeGeometry(sh, { depth, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 1 });
+    g.translate(0, 0, -depth / 2);
+    return g;
+  };
+  const plateS = (pts, side, depth, bevel = .012) => plate(side < 0 ? pts.map(([x, y]) => [-x, y]).reverse() : pts, depth, bevel);
+
+  // ---- ساقان وأحذية حارس المعبد المتناسقة ----
   const mkLeg = side => {
-    const p = new THREE.Group(); p.position.set(side * .15, .98, 0);
-    // فخذ قوي
-    const thigh = M(cyl(.115, .095, .44, 8), underM, 0, -.22, 0); p.add(thigh);
-    // درع فخذ خارجي
-    const tPlate = M(new THREE.BoxGeometry(.09, .28, .18), cl === 1 ? armorM : plateM, side * .09, -.22, .01); p.add(tPlate);
-    // ركبة حادة
-    const knee = M(new THREE.BoxGeometry(.13, .13, .13), plateM, 0, -.44, .055); knee.rotation.x = Math.PI / 4; p.add(knee);
-    p.add(M(new THREE.BoxGeometry(.06, .06, .04), trimM, 0, -.44, .115));
-    // ساق مدرّعة (greave)
-    const shin = M(cyl(.105, .085, .38, 8), cl === 1 ? armorM : plateM, 0, -.67, 0); p.add(shin);
-    p.add(M(new THREE.BoxGeometry(.05, .34, .04), trimM, 0, -.67, .095));
-    // حذاء قتالي حاد الزوايا
-    const boot = M(new THREE.BoxGeometry(.16, .13, .29), bootM, 0, -.91, .06); p.add(boot);
-    const toe = M(new THREE.BoxGeometry(.13, .09, .1), plateM, 0, -.92, .19); toe.rotation.x = .2; p.add(toe);
+    const p = new THREE.Group(); p.position.set(side * .135, .92, 0);
+    // فخذ مخروطي متين
+    const thG = new THREE.LatheGeometry([
+      new THREE.Vector2(0, -.42), new THREE.Vector2(.072, -.4),
+      new THREE.Vector2(.092, -.16), new THREE.Vector2(.106, 0), new THREE.Vector2(0, 0)
+    ], 10);
+    p.add(M(thG, darkM, 0, 0, 0));
+    // درع ركبة سداسي مشطوف بلمسة ذهبية
+    p.add(M(plate([[0, .072], [.06, .022], [.044, -.068], [0, -.092], [-.044, -.068], [-.06, .022]], .03, .009), plateM, 0, -.42, .065));
+    p.add(M(new THREE.OctahedronGeometry(.024), coreM, 0, -.42, .092));
+    // قصبة مدرّعة مخروطية
+    const shinG = new THREE.LatheGeometry([
+      new THREE.Vector2(0, -.84), new THREE.Vector2(.066, -.82),
+      new THREE.Vector2(.078, -.64), new THREE.Vector2(.096, -.44), new THREE.Vector2(0, -.44)
+    ], 10);
+    p.add(M(shinG, plateM, 0, 0, 0));
+    p.add(M(cyl(.1, .092, .042, 10), trimM, 0, -.455, 0));
+    p.add(M(plate([[-.018, .16], [.018, .16], [.012, -.14], [-.012, -.14]], .022, .004), trimM, 0, -.64, .08));
+    // حذاء مدرّع مستقر على الأرض تمامًا (y = -0.92)
+    p.add(M(new THREE.BoxGeometry(.138, .044, .265), darkM, 0, -.898, .048));
+    p.add(M(plate([[-.062, .042], [.062, .042], [.064, -.02], [-.064, -.02]], .195, .016), bodyM, 0, -.856, .052));
+    p.add(M(plate([[-.048, .026], [.048, .026], [.056, -.018], [-.056, -.018]], .065, .014), trimM, 0, -.86, .135));
     return p;
   };
   const legL = mkLeg(-1), legR = mkLeg(1);
   inner.add(legL, legR);
 
-  // ---- الحوض والحزام ----
-  const pelvis = M(cyl(.22, .19, .24, 8), underM, 0, .98, 0); pelvis.scale.z = .78; inner.add(pelvis);
-  const belt = M(new THREE.BoxGeometry(.48, .1, .34), strapM, 0, 1.04, 0); inner.add(belt);
-  const buckle = M(new THREE.BoxGeometry(.12, .12, .05), trimM, 0, 1.04, .175); inner.add(buckle);
-  inner.add(M(new THREE.BoxGeometry(.06, .06, .02), coreM, 0, 1.04, .2));
-  // صفائح جانبية للحوض (بدون رداء خلفي)
+  // ---- خصر وحزام هندسي + ألواح جانبية رشيقة (بدون أي رداء خلفي) ----
+  const waistG = new THREE.LatheGeometry([
+    new THREE.Vector2(0, 0), new THREE.Vector2(.15, .01),
+    new THREE.Vector2(.19, .12), new THREE.Vector2(.18, .22), new THREE.Vector2(0, .22)
+  ], 10);
+  const pelvis = M(waistG, bodyM, 0, .86, 0); pelvis.scale.z = .76; inner.add(pelvis);
+  // حزام معدني بزاوية أنيقة + إبزيم رون مضيء
+  const belt = M(cyl(.2, .208, .09, 10), darkM, 0, 1.0, 0); belt.scale.z = .76; inner.add(belt);
+  inner.add(M(plate([[0, .062], [.062, 0], [0, -.062], [-.062, 0]], .032, .007), trimM, 0, 1.0, .16));
+  inner.add(M(new THREE.OctahedronGeometry(.032), coreM, 0, 1.0, .185));
+  // لوحة أمامية هندسية قصيرة (تابارد المعبد)
+  const frontG = plate([[-.082, .16], [.082, .16], [.068, -.12], [0, -.21], [-.068, -.12]], .018, .004);
+  const front = M(frontG, crestM, 0, .82, .148); front.rotation.x = -.1; inner.add(front);
+  inner.add(M(plate([[0, .09], [.032, 0], [0, -.09], [-.032, 0]], .024, .003), trimM, 0, .81, .16));
+  // لوحا ورك مشطوفان مائلان للخارج
   for (const s of [-1, 1]) {
-    const hip = M(new THREE.BoxGeometry(.07, .28, .24), cl === 2 ? accentM : plateM, s * .25, .92, 0);
-    hip.rotation.z = s * -.18; inner.add(hip);
-    const hipTrim = M(new THREE.BoxGeometry(.08, .05, .25), trimM, s * .26, .8, 0);
-    hipTrim.rotation.z = s * -.18; inner.add(hipTrim);
-  }
-  if (cl === 0) {
-    // شريحة أمامية قصيرة فخمة (بدون رداء بالخلف)
-    const tab = M(new THREE.BoxGeometry(.19, .36, .03), accentM, 0, .82, .18); inner.add(tab);
-    inner.add(M(new THREE.BoxGeometry(.2, .05, .038), trimM, 0, .65, .18));
-  } else if (cl === 2) {
-    const sash = M(new THREE.BoxGeometry(.5, .08, .355), accentM, 0, 1.0, 0); inner.add(sash);
+    const hipP = new THREE.Group(); hipP.position.set(s * .192, .86, 0); hipP.rotation.z = s * .24;
+    const fG = plate([[-.072, .13], [.072, .13], [.056, -.12], [0, -.165], [-.056, -.12]], .018, .005);
+    const hip = M(fG, plateM, 0, 0, 0); hip.rotation.y = Math.PI / 2; hipP.add(hip);
+    const hLine = M(plate([[-.068, .016], [.068, .016], [.056, -.016], [-.056, -.016]], .022, .003), trimM, 0, -.07, s * .014);
+    hip.add(hLine);
+    inner.add(hipP);
   }
 
-  // ---- الجذع على شكل V بطولي ----
-  const waist = M(cyl(.24, .2, .32, 8), underM, 0, 1.24, 0); waist.scale.z = .76; inner.add(waist);
-  const chest = M(new THREE.CylinderGeometry(.32, .23, .42, 8), cl === 1 ? armorM : plateM, 0, 1.54, 0);
-  chest.scale.z = .74; chest.rotation.y = Math.PI / 8; inner.add(chest);
-  // تفاصيل صدر أمامية وخلفية أنيقة (بدون عباءة)
-  const sternum = M(new THREE.BoxGeometry(.08, .34, .06), trimM, 0, 1.53, .22); inner.add(sternum);
-  const core = M(new THREE.OctahedronGeometry(.065), coreM, 0, 1.56, .255); inner.add(core);
-  // حزام متقاطع وتفاصيل ظهر مشدود (يظهر بشكل واضح وجميل من الخلف)
-  for (const s of [-1, 1]) {
-    const strapF = M(new THREE.BoxGeometry(.055, .48, .04), strapM, s * .11, 1.44, .215); strapF.rotation.z = s * -.38; inner.add(strapF);
-    const strapB = M(new THREE.BoxGeometry(.055, .5, .04), strapM, s * .1, 1.45, -.205); strapB.rotation.z = s * .36; inner.add(strapB);
-    const bladePlate = M(new THREE.BoxGeometry(.16, .24, .05), armorM, s * .13, 1.58, -.215); bladePlate.rotation.y = s * -.12; inner.add(bladePlate);
-  }
-  const spine = M(new THREE.BoxGeometry(.06, .48, .05), trimM, 0, 1.44, -.215); inner.add(spine);
-  inner.add(M(new THREE.OctahedronGeometry(.055), coreM, 0, 1.58, -.245));
-  // ياقة مدرّعة (بدون رداء)
-  const collar = M(new THREE.CylinderGeometry(.17, .23, .12, 8), cl === 1 ? accentM : armorM, 0, 1.78, 0);
-  collar.scale.z = .86; inner.add(collar);
-  inner.add(M(cyl(.08, .09, .14, 8), skin, 0, 1.84, 0));
+  // ---- جذع حارس المعبد المصفّح (V-Taper) ----
+  const torsoG = new THREE.LatheGeometry([
+    new THREE.Vector2(0, 0), new THREE.Vector2(.172, 0),
+    new THREE.Vector2(.168, .12), new THREE.Vector2(.215, .3),
+    new THREE.Vector2(.268, .5), new THREE.Vector2(.235, .62),
+    new THREE.Vector2(.125, .68), new THREE.Vector2(0, .68)
+  ], 10);
+  const torso = M(torsoG, bodyM, 0, 1.03, 0); torso.scale.z = .72; inner.add(torso);
+  // درع صدر هندسي بارز بشارة معبد وبلورة طاقة متوهجة
+  inner.add(M(plate([[-.195, .13], [.195, .13], [.135, -.14], [0, -.23], [-.135, -.14]], .045, .012), plateM, 0, 1.48, .155));
+  inner.add(M(plate([[0, .145], [.088, .02], [0, -.165], [-.088, .02]], .028, .006), trimM, 0, 1.47, .185));
+  inner.add(M(new THREE.OctahedronGeometry(.052), coreM, 0, 1.49, .212));
 
-  // ---- الأكتاف والأذرع القوية ----
+  // ظهر منحوت رائع لكاميرا اللعب الخلفية + حلقة رون طافية (بديل خيالي نظيف للرداء الخلفي!)
+  inner.add(M(plate([[-.175, .14], [.175, .14], [.115, -.17], [0, -.24], [-.115, -.17]], .036, .01), plateM, 0, 1.47, -.155));
+  inner.add(M(plate([[0, .11], [.06, 0], [0, -.14], [-.06, 0]], .026, .005), trimM, 0, 1.48, -.18));
+  inner.add(M(new THREE.OctahedronGeometry(.046), coreM, 0, 1.49, -.205));
+  // أجنحة/زعانف ظهر هندسية صغيرة ثابتة
+  for (const s of [-1, 1]) {
+    const fin = M(plateS([[0, 0], [.14, .18], [.08, -.06]], s, .02, .005), trimM, s * .14, 1.56, -.16);
+    fin.rotation.y = s * .32; inner.add(fin);
+  }
+  // حلقة رون ذهبية طافية تدور بهدوء خلف الكتفين
+  const runeRing = new THREE.Group(); runeRing.position.set(0, 1.56, -.31);
+  const rMain = new THREE.Mesh(new THREE.TorusGeometry(.32, .016, 6, 6), trimM);
+  runeRing.add(rMain);
+  const rInner = new THREE.Mesh(new THREE.TorusGeometry(.24, .009, 4, 24), new THREE.MeshBasicMaterial({ color: energyCol, transparent: true, opacity: .78 }));
+  runeRing.add(rInner);
+  for (let i = 0; i < 4; i++) {
+    const a = i / 4 * TAU;
+    const nd = M(new THREE.OctahedronGeometry(.032), coreM, Math.cos(a) * .32, Math.sin(a) * .32, 0);
+    nd.castShadow = false; runeRing.add(nd);
+  }
+  inner.add(runeRing);
+
+  // ياقة معبد مرتفعة هندسية + رقبة مصفحة
+  const gorget = M(cyl(.155, .215, .105, 8), plateM, 0, 1.665, 0); gorget.scale.z = .84; inner.add(gorget);
+  const gRim = M(new THREE.TorusGeometry(.16, .016, 5, 8), trimM, 0, 1.71, 0); gRim.rotation.x = Math.PI / 2; gRim.scale.set(1, .84, 1); inner.add(gRim);
+  inner.add(M(cyl(.075, .088, .12, 8), darkM, 0, 1.745, 0));
+
+  // ---- كتافيات معبد طبقية حادّة + ذراعان مصفحتان ----
   const mkArm = side => {
-    const p = new THREE.Group(); p.position.set(side * .38, 1.66, 0);
-    // كتف مدرّع حاد الطبقات (pauldron)
-    const pBase = M(new THREE.BoxGeometry(.25, .17, .26), cl === 1 ? armorM : plateM, side * .03, .06, 0);
-    pBase.rotation.z = side * -.28; p.add(pBase);
-    const pTrim = M(new THREE.BoxGeometry(.27, .045, .28), cl === 1 ? accentM : trimM, side * .04, .01, 0);
-    pTrim.rotation.z = side * -.28; p.add(pTrim);
-    if (cl === 0) {
-      const spike = M(cone(.05, .16, 4), trimM, side * .13, .15, 0); spike.rotation.z = side * -.55; p.add(spike);
-    }
-    // عضد
-    p.add(M(cyl(.085, .072, .28, 7), underM, side * .01, -.16, 0));
-    // ساعد مدرّع (gauntlet)
-    p.add(M(cyl(.086, .074, .26, 7), cl === 1 ? armorM : plateM, side * .01, -.42, 0));
-    p.add(M(new THREE.BoxGeometry(.095, .05, .12), trimM, side * .01, -.31, 0));
-    if (cl === 1) p.add(M(new THREE.BoxGeometry(.04, .16, .04), coreM, side * .085, -.42, 0));
-    // قبضة اليد
-    p.add(M(new THREE.BoxGeometry(.11, .12, .11), bootM, side * .01, -.6, 0));
+    const p = new THREE.Group(); p.position.set(side * .3, 1.56, 0);
+    // كتف هندسي حاد بطبقتين متداخلتين
+    const p1 = M(plate([[-.11, .072], [.11, .072], [.082, -.072], [-.082, -.072]], .18, .014), plateM, side * .038, .042, 0);
+    p1.rotation.z = side * -.48; p.add(p1);
+    const p2 = M(plate([[-.115, .02], [.115, .02], [.102, -.02], [-.102, -.02]], .19, .006), crestM, 0, -.068, 0);
+    p1.add(p2);
+    const pGem = M(new THREE.OctahedronGeometry(.028), coreM, side * .082, .048, 0);
+    p1.add(pGem);
+    // عضد وكوع
+    p.add(M(cyl(.076, .064, .25, 8), darkM, side * .02, -.13, 0));
+    p.add(M(new THREE.OctahedronGeometry(.068), bodyM, side * .02, -.26, 0));
+    // ساعد/قفاز مصفّح بمقدمة بارزة
+    const brG = new THREE.LatheGeometry([
+      new THREE.Vector2(0, -.51), new THREE.Vector2(.06, -.5),
+      new THREE.Vector2(.078, -.285), new THREE.Vector2(0, -.285)
+    ], 8);
+    p.add(M(brG, plateM, side * .02, 0, 0));
+    p.add(M(cyl(.082, .076, .032, 8), trimM, side * .02, -.295, 0));
+    p.add(M(new THREE.OctahedronGeometry(.022), coreM, side * .085, -.38, 0));
+    // قبضة مدرعة
+    p.add(M(new THREE.BoxGeometry(.095, .105, .1), darkM, side * .02, -.545, .01));
     return p;
   };
   const armL = mkArm(-1), armR = mkArm(1);
   inner.add(armL, armR);
 
-  // ---- الرأس البطولي (نِسب واقعية بدون شكل دمية أو خدود وردية) ----
-  const headG = new THREE.Group(); headG.position.set(0, 1.93, 0); inner.add(headG);
-  const skull = M(new THREE.SphereGeometry(.175, 10, 8), skin, 0, .14, 0); skull.scale.set(.94, 1.04, 1.02); headG.add(skull);
-  // فك منحوت أكثر جدية
-  const jaw = M(new THREE.BoxGeometry(.22, .13, .18), skin, 0, .05, .03); jaw.rotation.x = .08; headG.add(jaw);
-  // عيون حادة تحت حاجب محدّد
+  // ---- خوذة وقناع حارس المعبد المميّز (أيقونة نظيفة بعيون رون متوهجة ترمش!) ----
+  const headG = new THREE.Group(); headG.position.set(0, 1.815, 0); inner.add(headG);
+  // قلب الخوذة الداكن
+  const innerHelm = M(new THREE.DodecahedronGeometry(.188, 1), visorM, 0, .185, 0);
+  innerHelm.scale.set(.96, 1.05, 1.02); headG.add(innerHelm);
+  // غلاف الخوذة العلوي والخلفي المصفّح
+  const shellG = plate([[-.19, .2], [.19, .2], [.15, -.14], [0, -.2], [-.15, -.14]], .19, .022);
+  const shell = M(shellG, bodyM, 0, .2, -.055); headG.add(shell);
+  // قناع وجه عاجي حادّ التصميم (بديل أيقوني مذهل للوجه البشري الممطوط!)
+  const maskG = plate([[0, .185], [.165, .085], [.142, -.085], [0, -.185], [-.142, -.085], [-.165, .085]], .058, .016);
+  const mask = M(maskG, maskM, 0, .175, .142); headG.add(mask);
+  // شقّ الرؤية الداكن الحادّ
+  headG.add(M(plate([[-.138, .048], [.138, .048], [.118, -.036], [-.118, -.036]], .032, .005), visorM, 0, .195, .172));
+  // عينا رون متوهجتان معبرتان (ترمش بسلاسة في animHero!)
+  const eyeMeshes = [];
   for (const s of [-1, 1]) {
-    const eye = M(new THREE.BoxGeometry(.06, .022, .02), cl === 1 ? eyeGlowM : mat(0x181c28), s * .065, .145, .162);
-    eye.rotation.z = s * -.12; headG.add(eye);
-    const brow = M(new THREE.BoxGeometry(.078, .02, .028), hairM, s * .068, .178, .168);
-    brow.rotation.z = s * -.18; headG.add(brow);
+    const eG = plateS([[-.034, .012], [.038, .024], [.028, -.018], [-.028, -.014]], s, .012, .002);
+    const eye = M(eG, eyeM, s * .068, .196, .19);
+    eye.castShadow = false; headG.add(eye); eyeMeshes.push(eye);
   }
-  const nose = M(new THREE.BoxGeometry(.032, .065, .045), mat(new THREE.Color(SKIN[look.skin]).multiplyScalar(.88).getHex()), 0, .115, .172); headG.add(nose);
+  // خط ذهبي رفيع وسط الجبهة + جوهرة التاج
+  headG.add(M(plate([[0, .12], [.024, .02], [0, -.04], [-.024, .02]], .024, .004), trimM, 0, .295, .165));
+  headG.add(M(new THREE.OctahedronGeometry(.032), coreM, 0, .305, .185));
 
-  // ---- الخوذة / الشعر / الشماغ (بدون ذيل/عباءة طويلة خلفية) ----
-  if (cl === 0) {
-    // خوذة فارس مفتوحة الوجه أنيقة مع تاج وحدّ علوي
-    const dome = M(new THREE.SphereGeometry(.192, 10, 7, 0, TAU, 0, Math.PI * .54), plateM, 0, .16, -.01); headG.add(dome);
-    const rim = M(new THREE.TorusGeometry(.188, .02, 5, 14), trimM, 0, .185, 0); rim.rotation.x = Math.PI / 2 - .08; headG.add(rim);
-    const visor = M(new THREE.BoxGeometry(.032, .13, .055), trimM, 0, .205, .18); headG.add(visor);
+  // ---- 4 أنماط تاج/قرون حارس المعبد (تعمل مباشرة مع خيار التخصيص الأول!) ----
+  const style = look.hair ?? 0;
+  if (style === 1) {
+    // قرون السماء: قرنان حادّان مقوّسان للأعلى والخلف
     for (const s of [-1, 1]) {
-      const cheekG = M(new THREE.BoxGeometry(.04, .14, .14), armorM, s * .17, .07, .05); headG.add(cheekG);
+      const h1 = M(plateS([[0, 0], [.09, .18], [.22, .34], [.05, .12], [-.02, -.02]], s, .026, .008), crestM, s * .145, .28, .02);
+      h1.rotation.y = s * .32; headG.add(h1);
+      const hTip = M(new THREE.OctahedronGeometry(.028), coreM, s * .215, .34, 0);
+      hTip.castShadow = false; h1.add(hTip);
     }
-    const crest = M(new THREE.BoxGeometry(.05, .11, .28), accentM, 0, .355, -.02); headG.add(crest);
-  } else if (cl === 1) {
-    // عصابة رأس قتالية وقناع سفلي لمحارب الظل
-    const mask = M(new THREE.BoxGeometry(.25, .1, .16), underM, 0, .055, .06); headG.add(mask);
-    const band = M(new THREE.TorusGeometry(.184, .022, 5, 14), accentM, 0, .21, -.005); band.rotation.x = Math.PI / 2 - .08; headG.add(band);
-    headG.add(M(new THREE.BoxGeometry(.06, .045, .025), trimM, 0, .215, .178));
+  } else if (style === 2) {
+    // هلال الأركان: هالة ذهبية هلالية فوق الخوذة
+    const arc = M(new THREE.TorusGeometry(.22, .02, 5, 16, Math.PI * 1.15), trimM, 0, .39, .02);
+    arc.rotation.z = -Math.PI * .075; headG.add(arc);
+    headG.add(M(new THREE.OctahedronGeometry(.045), coreM, 0, .44, .04));
+    for (const s of [-1, 1]) {
+      const sp = M(plateS([[0, 0], [.11, .06], [.03, -.04]], s, .018, .004), crestM, s * .16, .27, -.02);
+      headG.add(sp);
+    }
+  } else if (style === 3) {
+    // ريشة الفجر: جناحان ذهبيان انسيابيان ممتدّان للخلف
+    for (const s of [-1, 1]) {
+      const w1 = M(plateS([[0, 0], [.18, .22], [.28, .16], [.08, -.03]], s, .02, .005), crestM, s * .14, .29, -.04);
+      w1.rotation.y = s * .58; headG.add(w1);
+      const w2 = M(plateS([[0, 0], [.14, .12], [.2, .04], [.05, -.05]], s, .016, .004), trimM, s * .15, .21, -.06);
+      w2.rotation.y = s * .55; headG.add(w2);
+    }
   } else {
-    // عمامة/شماغ مرتّب حول الرأس بدون ذيل خلف الظهر
-    const wrap = M(new THREE.SphereGeometry(.205, 10, 7, 0, TAU, 0, Math.PI * .52), mat(0xf4eee0), 0, .17, -.01); headG.add(wrap);
-    const eqal = M(new THREE.TorusGeometry(.192, .026, 5, 14), mat(0x1e1a18), 0, .235, -.005); eqal.rotation.x = Math.PI / 2 - .08; headG.add(eqal);
-    const band = M(new THREE.TorusGeometry(.198, .016, 5, 14), trimM, 0, .205, -.005); band.rotation.x = Math.PI / 2 - .08; headG.add(band);
-  }
-  // الشعر (يظهر في محارب الظل وتحت الخوذة بشكل خفيف)
-  if (look.hair > 0 && cl !== 2) {
-    if (cl === 1) {
-      const topH = M(new THREE.SphereGeometry(.19, 10, 7, 0, TAU, 0, Math.PI * .5), hairM, 0, .165, -.015); headG.add(topH);
-      // خصل أمامية حادة (spiky stylized hair)
-      for (let i = -2; i <= 2; i++) {
-        const spk = M(cone(.05, .15, 4), hairM, i * .06, .31, .09 - Math.abs(i) * .02);
-        spk.rotation.x = -.55; spk.rotation.z = -i * .18; headG.add(spk);
-      }
+    // تاج المعبد: تاج V ذهبي كلاسيكي مع شظية رون طافية
+    for (const s of [-1, 1]) {
+      const c1 = M(plateS([[0, 0], [.16, .16], [.12, .02], [0, -.04]], s, .022, .005), trimM, s * .045, .325, .135);
+      c1.rotation.x = -.16; headG.add(c1);
     }
-    if (look.hair === 2 && cl === 1) {
-      const back = M(new THREE.BoxGeometry(.26, .22, .12), hairM, 0, .06, -.15); headG.add(back);
-    } else if (look.hair === 3) {
-      const bun = M(sph(.075, 7, 6), hairM, 0, .24, -.2); headG.add(bun);
-    }
+    const shard = M(new THREE.OctahedronGeometry(.042), coreM, 0, .45, .04);
+    shard.scale.y = 1.45; shard.castShadow = false; headG.add(shard);
   }
 
   // ---- السلاح ----
-  const wp = buildWeapon(wItem), wg = wp.g; wg.position.set(.01, -.6, .03); wg.rotation.x = Math.PI / 2; armR.add(wg);
+  const wp = buildWeapon(wItem), wg = wp.g; wg.position.set(.02, -.545, .045); wg.rotation.x = Math.PI / 2; armR.add(wg);
 
-  // ---- هالة إنجاز الدنجن (خفيفة) ----
+  // ---- هالة الإنجاز الخفيفة ----
   const aura = new THREE.Group();
   for (let i = 0; i < Math.min(auraN, 2); i++) {
-    const t = new THREE.Mesh(new THREE.TorusGeometry(.56 + i * .1, .02, 5, 22), new THREE.MeshBasicMaterial({ color: 0xffd76a, transparent: true, opacity: .65 }));
-    t.rotation.x = Math.PI / 2; t.position.y = .12 + i * .35; aura.add(t);
+    const t = new THREE.Mesh(new THREE.TorusGeometry(.54 + i * .1, .016, 5, 22), new THREE.MeshBasicMaterial({ color: energyCol, transparent: true, opacity: .62 }));
+    t.rotation.x = Math.PI / 2; t.position.y = .1 + i * .32; aura.add(t);
   }
   inner.add(aura);
-  root.scale.setScalar((look.height / 100) * 1.06);
-  return { root, body, legL, legR, armL, armR, cape: null, tip: wp.tip, aura, head: headG };
+
+  // ---- رفيق الروح الطائر (منشور معبد متوهج متناغم مع الحارس) ----
+  const petG = new THREE.Group();
+  const petCol = wItem && wItem.r >= 2 ? RAR[wItem.r].col : energyCol;
+  const petCore = M(new THREE.OctahedronGeometry(.09), mat(petCol, { e: petCol, ei: 2.4, shiny: true }), 0, 0, 0);
+  petCore.castShadow = false; petG.add(petCore);
+  petG.add(glowSprite(petCol, .56, .5));
+  const petRing = new THREE.Mesh(new THREE.TorusGeometry(.155, .012, 5, 16), trimM);
+  petRing.rotation.x = Math.PI / 2; petG.add(petRing);
+  const petWings = [];
+  for (const s of [-1, 1]) {
+    const wg2 = M(cone(.032, .16, 4), mat(petCol, { e: petCol, ei: 1.5, tr: true, op: .85 }), s * .14, .02, -.02);
+    wg2.scale.z = .32; wg2.rotation.z = s * -.95; wg2.userData.s = s; wg2.castShadow = false;
+    petG.add(wg2); petWings.push(wg2);
+  }
+  petG.position.set(.8, 1.96, -.32);
+  root.add(petG);
+
+  root.scale.setScalar((look.height / 100) * 1.04);
+  return { root, body, legL, legR, armL, armR, cape: null, tip: wp.tip, aura, head: headG, eyeMeshes, runeRing, blinkT: rand(2.2, 4.6), pet: { g: petG, core: petCore, ring: petRing, wings: petWings, shotCd: 1.2, ang: 0 } };
 }
 
 // ================= الوحوش =================
-function eyeMat(c) { return mat(c, { e: c, ei: 2.5 }); }
+function eyeMat(c) { return mat(c, { e: c, ei: 2.6 }); }
 function bSpider() {
-  const g = new THREE.Group(), m = mat(0x2a1838, { r: .5 }), eye = eyeMat(0xff2020);
-  const b = M(sph(.55), m, 0, .8, 0); b.scale.set(1, .85, 1.3); g.add(b);
-  const ab = M(sph(.45), mat(0x3a1a4a, { r: .5 }), 0, .95, -.75); ab.scale.set(1, .9, 1.2); g.add(ab);
-  g.add(M(sph(.12), mat(0xff3366, { e: 0xaa1144 }), 0, 1.3, -.8));
-  g.add(M(sph(.3), m, 0, .85, .7));
-  [[-.1, .95, .96], [.1, .95, .96], [-.18, .9, .93], [.18, .9, .93]].forEach(p => g.add(M(sph(.055), eye, p[0], p[1], p[2])));
+  const g = new THREE.Group(), m = mat(0x28143a, { shiny: true, sh: 55, sp: 0x7050a0 }), chitin = mat(0x461c5c, { shiny: true, sh: 72, sp: 0x9966dd }), eye = eyeMat(0xff2a4a);
+  const b = M(sph(.52, 9, 7), m, 0, .82, 0); b.scale.set(1.05, .8, 1.32); g.add(b);
+  const plate = M(new THREE.OctahedronGeometry(.48), chitin, 0, .92, .05); plate.scale.set(1, .45, 1.2); g.add(plate);
+  const ab = M(sph(.48, 9, 7), chitin, 0, .96, -.82); ab.scale.set(1.08, .92, 1.28); g.add(ab);
+  g.add(M(new THREE.OctahedronGeometry(.14), eyeMat(0xff2266), 0, 1.35, -.84));
+  const head = M(sph(.3, 8, 6), m, 0, .88, .72); g.add(head);
+  for (const s of [-1, 1]) {
+    const fang = M(cone(.055, .28, 5), mat(0xe8e4f0, { shiny: true }), s * .14, .68, .98); fang.rotation.x = 2.6; g.add(fang);
+    g.add(M(sph(.06, 6, 5), eye, s * .11, .97, .98));
+    g.add(M(sph(.042, 6, 5), eye, s * .21, .92, .91));
+  }
   const legs = [];
   for (let i = 0; i < 8; i++) {
-    const s = i < 4 ? 1 : -1, k = i % 4, p = new THREE.Group(); p.position.set(s * .4, .8, (k - 1.5) * .38);
-    const u = M(cyl(.045, .04, .8, 8), m, s * .34, .22, 0); u.rotation.z = -s * 1.0;
-    const l = M(cyl(.04, .025, .9, 8), m, s * .8, 0, 0); l.rotation.z = s * (Math.PI + .29);
-    p.add(u, l); g.add(p); legs.push(p);
+    const s = i < 4 ? 1 : -1, k = i % 4, p = new THREE.Group(); p.position.set(s * .42, .82, (k - 1.5) * .36);
+    const u = M(cyl(.048, .042, .82, 6), m, s * .34, .24, 0); u.rotation.z = -s * 1.02;
+    const knee = M(sph(.058, 5, 4), chitin, s * .66, .42, 0);
+    const l = M(cone(.048, .98, 5), chitin, s * .82, -.02, 0); l.rotation.z = s * (Math.PI + .28);
+    p.add(u, knee, l); g.add(p); legs.push(p);
   }
-  return { g, anim: (e, t) => { legs.forEach((p, i) => { p.rotation.y = Math.sin(t * 14 + i * 1.3) * .35 * e.moving; p.rotation.z = Math.abs(Math.sin(t * 14 + i)) * .12 * e.moving; }); b.scale.y = e.state === 'wind' ? .85 + Math.sin(t * 40) * .08 : .85; } };
+  return { g, anim: (e, t) => { legs.forEach((p, i) => { p.rotation.y = Math.sin(t * 15 + i * 1.3) * .36 * e.moving; p.rotation.z = Math.abs(Math.sin(t * 15 + i)) * .14 * e.moving; }); b.scale.y = e.state === 'wind' ? .8 + Math.sin(t * 40) * .1 : .8; } };
 }
 function bWolf() {
-  const g = new THREE.Group(), m = mat(0x6b6b78, { r: .9 }), dk = mat(0x3a3a46, { r: .9 }), eye = eyeMat(0xff3030);
-  const b = M(cap(.4, .9), m, 0, 1.0, 0); b.rotation.x = Math.PI / 2; g.add(b);
-  const ch = M(sph(.45), m, 0, 1.08, .55); g.add(ch);
-  const head = new THREE.Group(); head.position.set(0, 1.2, .95); g.add(head);
-  head.add(M(sph(.32), m, 0, 0, 0));
-  const sn = M(cone(.16, .45, 10), dk, 0, -.05, .4); sn.rotation.x = Math.PI / 2; head.add(sn);
-  head.add(M(sph(.06), mat(0x111111), 0, -.03, .62));
-  for (const s of [-1, 1]) { head.add(M(cone(.09, .26, 8), dk, s * .17, .3, -.05)); head.add(M(sph(.045), eye, s * .13, .08, .26)); }
+  const g = new THREE.Group(), fur = mat(0x565a6e), dk = mat(0x282b3a), mane = mat(0x3a3e54, { flat: true }), eye = eyeMat(0xff4238);
+  const b = M(cap(.38, .95), fur, 0, 1.02, 0); b.rotation.x = Math.PI / 2; g.add(b);
+  const ch = M(sph(.46, 9, 7), mane, 0, 1.12, .52); ch.scale.set(1.06, 1.0, 1.15); g.add(ch);
+  // spiky anime wolf mane
+  for (let i = -1; i <= 1; i++) { const sp = M(cone(.14, .42, 5), mane, i * .22, 1.42, .45); sp.rotation.x = -.6; sp.rotation.z = -i * .35; g.add(sp); }
+  const head = new THREE.Group(); head.position.set(0, 1.24, .98); g.add(head);
+  head.add(M(sph(.32, 9, 7), fur, 0, 0, 0));
+  const sn = M(cone(.17, .52, 7), dk, 0, -.04, .42); sn.rotation.x = Math.PI / 2; head.add(sn);
+  head.add(M(sph(.065, 6, 5), mat(0x0c0c12), 0, -.02, .66));
+  for (const s of [-1, 1]) {
+    head.add(M(cone(.095, .32, 5), dk, s * .18, .32, -.05));
+    head.add(M(sph(.05, 6, 5), eye, s * .13, .08, .26));
+    head.add(M(cone(.035, .14, 4), mat(0xffffff), s * .08, -.12, .42));
+  }
   const legs = [];
-  [[-.25, .55], [.25, .55], [-.25, -.55], [.25, -.55]].forEach(p => { const l = limb(.09, .55, dk, p[0], .95, p[1]); l.add(M(sph(.1), dk, 0, -.74, .05)); g.add(l); legs.push(l); });
-  const tail = M(cap(.08, .5), m, 0, 1.1, -1.2); tail.rotation.x = -.8; g.add(tail);
-  return { g, anim: (e, t) => { legs.forEach((l, i) => l.rotation.x = Math.sin(t * 13 + (i % 3 === 0 ? 0 : Math.PI)) * .7 * e.moving); head.rotation.x = e.state === 'wind' ? -.5 : 0; tail.rotation.z = Math.sin(t * 6) * .3; } };
+  [[-.26, .58], [.26, .58], [-.26, -.56], [.26, -.56]].forEach(p => { const l = limb(.09, .58, dk, p[0], .98, p[1]); l.add(M(sph(.11, 6, 5), fur, 0, -.76, .06)); g.add(l); legs.push(l); });
+  const tail = M(cone(.14, .75, 6), mane, 0, 1.18, -1.25); tail.rotation.x = -1.1; g.add(tail);
+  return { g, anim: (e, t) => { legs.forEach((l, i) => l.rotation.x = Math.sin(t * 14 + (i % 3 === 0 ? 0 : Math.PI)) * .72 * e.moving); head.rotation.x = e.state === 'wind' ? -.52 : 0; tail.rotation.z = Math.sin(t * 7) * .35; } };
 }
 function bSkeleton(bone = 0xe8e4d4, big = false) {
-  const g = new THREE.Group(), bm = mat(bone, { r: .6 }), eye = eyeMat(big ? 0xb04dff : 0xff2a2a), blk = mat(0x080808);
-  g.add(M(sph(.2), bm, 0, 1.0, 0));
-  g.add(M(cyl(.04, .04, .75, 8), bm, 0, 1.35, 0));
-  for (let i = 0; i < 4; i++) { const r = M(new THREE.TorusGeometry(.22 - i * .02, .025, 8, 18), bm, 0, 1.2 + i * .13, 0); r.rotation.x = Math.PI / 2; r.scale.y = .7; g.add(r); }
-  g.add(M(sph(.21), bm, 0, 1.95, 0));
-  const jaw = M(sph(.13), bm, 0, 1.8, .06); jaw.scale.y = .5; g.add(jaw);
-  for (const s of [-1, 1]) { g.add(M(sph(.055), blk, s * .08, 1.97, .17)); g.add(M(sph(.025), eye, s * .08, 1.97, .2)); }
-  const armL = limb(.04, .5, bm, -.3, 1.68, 0), armR = limb(.04, .5, bm, .3, 1.68, 0); g.add(armL, armR);
-  const legL = limb(.05, .55, bm, -.12, 1.0, 0), legR = limb(.05, .55, bm, .12, 1.0, 0);
-  for (const l of [legL, legR]) l.add(M(sph(.07), bm, 0, -.68, .06));
+  const g = new THREE.Group(), bm = mat(bone, { shiny: !big, sh: 30, sp: 0x888888 }), armM = mat(big ? 0x2f2548 : 0x3b384c, { shiny: true, sh: 70 }), eye = eyeMat(big ? 0xc055ff : 0xff3b3b), blk = mat(0x08080e);
+  g.add(M(sph(.21, 8, 6), armM, 0, 1.0, 0));
+  g.add(M(cyl(.04, .04, .76, 6), bm, 0, 1.35, 0));
+  for (let i = 0; i < 4; i++) { const r = M(new THREE.TorusGeometry(.22 - i * .02, .025, 5, 12), bm, 0, 1.2 + i * .13, 0); r.rotation.x = Math.PI / 2; r.scale.y = .72; g.add(r); }
+  // tattered armor pauldrons
+  for (const s of [-1, 1]) { const pd = M(sph(.16, 7, 5), armM, s * .3, 1.72, 0); pd.scale.set(1.2, .75, 1.1); g.add(pd); }
+  const head = new THREE.Group(); head.position.set(0, 1.98, 0); g.add(head);
+  head.add(M(sph(.22, 9, 7), bm, 0, 0, 0));
+  const jaw = M(new THREE.BoxGeometry(.22, .11, .16), bm, 0, -.16, .06); head.add(jaw);
+  for (const s of [-1, 1]) { head.add(M(sph(.058, 6, 5), blk, s * .085, .02, .17)); head.add(M(sph(.028, 5, 4), eye, s * .085, .02, .21)); }
+  if (!big) { const hood = M(cone(.27, .32, 7), armM, 0, .18, -.03); hood.rotation.x = -.15; head.add(hood); }
+  const armL = limb(.042, .52, bm, -.32, 1.68, 0), armR = limb(.042, .52, bm, .32, 1.68, 0); g.add(armL, armR);
+  const legL = limb(.052, .55, bm, -.13, 1.0, 0), legR = limb(.052, .55, bm, .13, 1.0, 0);
+  for (const l of [legL, legR]) l.add(M(sph(.075, 6, 5), armM, 0, -.68, .06));
   g.add(legL, legR);
-  let bow = null;
-  if (!big) { bow = M(new THREE.TorusGeometry(.45, .02, 6, 16, Math.PI), mat(0x6b4a2a), 0, -.55, .15); bow.rotation.set(0, Math.PI / 2, 0); armL.add(bow); armL.rotation.x = -1.3; }
-  return { g, armL, armR, anim: (e, t) => { legL.rotation.x = Math.sin(t * 8) * .6 * e.moving; legR.rotation.x = -Math.sin(t * 8) * .6 * e.moving; if (big) { armR.rotation.x = e.state === 'wind' ? -2.6 : Math.sin(t * 2) * .1; armL.rotation.x = Math.sin(t * 2 + 1) * .15; } else armR.rotation.x = e.state === 'wind' ? -.8 : 0; } };
+  if (!big) {
+    const bow = M(new THREE.TorusGeometry(.46, .022, 5, 14, Math.PI), mat(0x6b4a2a), 0, -.55, .15); bow.rotation.set(0, Math.PI / 2, 0); armL.add(bow);
+    const arrow = M(cyl(.014, .014, .75, 5), mat(0xffd23f, { e: 0xffaa20, ei: 1.4 }), 0, -.55, .4); arrow.rotation.x = Math.PI / 2; armL.add(arrow);
+    armL.rotation.x = -1.3;
+  }
+  return { g, armL, armR, head, anim: (e, t) => { legL.rotation.x = Math.sin(t * 8) * .6 * e.moving; legR.rotation.x = -Math.sin(t * 8) * .6 * e.moving; if (big) { armR.rotation.x = e.state === 'wind' ? -2.65 : Math.sin(t * 2) * .12; armL.rotation.x = Math.sin(t * 2 + 1) * .16; } else armR.rotation.x = e.state === 'wind' ? -.85 : 0; } };
 }
 function bZombie() {
-  const g = new THREE.Group(), skin = mat(0x7fa868, { r: .8 }), shirt = mat(0x4a5a6a, { r: .9 }), pants = mat(0x3a3a44, { r: .9 });
-  const torso = M(cap(.3, .5), shirt, 0, 1.35, 0); torso.scale.z = .8; torso.rotation.x = .15; g.add(torso);
-  const head = new THREE.Group(); head.position.set(0, 1.95, .08); head.rotation.z = .2; g.add(head);
-  head.add(M(sph(.26), skin, 0, 0, 0));
-  const zh = M(sph(.28), mat(0x2a2218, { r: 1 }), 0, .08, -.06); zh.scale.set(1, .6, 1); head.add(zh);
-  for (const s of [-1, 1]) head.add(M(sph(.04), eyeMat(0xffe14a), s * .1, .02, .23));
-  head.add(M(sph(.07), mat(0x4a0a0a), 0, -.1, .22));
-  const armL = limb(.1, .5, skin, -.38, 1.65, 0), armR = limb(.1, .5, skin, .38, 1.65, 0);
-  armL.rotation.x = armR.rotation.x = -1.3; g.add(armL, armR);
+  const g = new THREE.Group(), skin = mat(0x749e62), coat = mat(0x3a485a), belt = mat(0x281e1a), pants = mat(0x2d2c36), rune = eyeMat(0xffe14a);
+  const torso = M(cap(.31, .52), coat, 0, 1.36, 0); torso.scale.z = .84; torso.rotation.x = .18; g.add(torso);
+  g.add(M(new THREE.BoxGeometry(.6, .1, .44), belt, 0, 1.08, 0));
+  for (const s of [-1, 1]) { const pd = M(new THREE.BoxGeometry(.22, .14, .22), mat(0x4a3e38), s * .34, 1.66, 0); pd.rotation.z = s * -.25; g.add(pd); }
+  const head = new THREE.Group(); head.position.set(0, 1.97, .1); head.rotation.z = .18; g.add(head);
+  head.add(M(sph(.26, 9, 7), skin, 0, 0, 0));
+  const helm = M(new THREE.SphereGeometry(.28, 8, 6, 0, TAU, 0, Math.PI * .52), mat(0x32303c, { shiny: true }), 0, .06, -.03); head.add(helm);
+  for (const s of [-1, 1]) head.add(M(sph(.046, 6, 5), rune, s * .1, .02, .23));
+  head.add(M(new THREE.BoxGeometry(.16, .08, .08), mat(0x3e080c), 0, -.12, .22));
+  const armL = limb(.105, .52, skin, -.4, 1.65, 0), armR = limb(.105, .52, skin, .4, 1.65, 0);
+  armL.rotation.x = armR.rotation.x = -1.25; g.add(armL, armR);
   const legL = limb(.13, .55, pants, -.17, 1.0, 0), legR = limb(.13, .55, pants, .17, 1.0, 0); g.add(legL, legR);
-  g.add(M(sph(.07), mat(0x8a1a1a), .18, 1.4, .22), M(sph(.06), mat(0x8a1a1a), -.2, 1.2, .2));
-  return { g, anim: (e, t) => { legL.rotation.x = Math.sin(t * 5) * .5 * e.moving; legR.rotation.x = -Math.sin(t * 5) * .5 * e.moving; armL.rotation.x = -1.3 + Math.sin(t * 4) * .15; armR.rotation.x = -1.3 + Math.cos(t * 4) * .15 + (e.state === 'wind' ? -.9 : 0); head.rotation.z = .2 + Math.sin(t * 3) * .08; } };
+  g.add(M(new THREE.OctahedronGeometry(.1), mat(0x5dff7a, { e: 0x3aff5a, ei: 1.6 }), .14, 1.38, .28));
+  return { g, anim: (e, t) => { legL.rotation.x = Math.sin(t * 5) * .5 * e.moving; legR.rotation.x = -Math.sin(t * 5) * .5 * e.moving; armL.rotation.x = -1.25 + Math.sin(t * 4) * .16; armR.rotation.x = -1.25 + Math.cos(t * 4) * .16 + (e.state === 'wind' ? -.95 : 0); head.rotation.z = .18 + Math.sin(t * 3) * .08; } };
+}
+// ---- عدو جديد: روح الأركان الطائرة (Wisp) ----
+function bWisp() {
+  const g = new THREE.Group(), inner = new THREE.Group(); inner.position.y = 1.9; g.add(inner);
+  const coreM = mat(0x52e0ff, { e: 0x22c4ff, ei: 2.4, shiny: true });
+  const shellM = mat(0x283868, { shiny: true, sh: 90, sp: 0xaaddff });
+  const core = M(new THREE.OctahedronGeometry(.38), coreM, 0, 0, 0); core.castShadow = false; inner.add(core);
+  const halo = new THREE.Mesh(new THREE.TorusGeometry(.64, .045, 5, 18), shellM); halo.rotation.x = Math.PI / 2.4; inner.add(halo);
+  const wings = [];
+  for (const s of [-1, 1]) {
+    const w = M(cone(.18, .92, 4), mat(0x7cf0ff, { e: 0x3ad0ff, ei: 1.3, tr: true, op: .8 }), s * .68, .12, -.12);
+    w.rotation.z = s * -1.15; w.castShadow = false; inner.add(w); wings.push({ w, s });
+    inner.add(M(sph(.065, 6, 5), eyeMat(0xffffff), s * .14, .06, .3));
+  }
+  const crown = M(new THREE.TorusGeometry(.26, .03, 5, 12), mat(0xffd23f, { shiny: true, e: 0x996600 }), 0, .5, 0); crown.rotation.x = Math.PI / 2; inner.add(crown);
+  return { g, anim: (e, t) => { inner.position.y = 1.9 + Math.sin(t * 3.8) * .28; core.rotation.y = t * 2.2; halo.rotation.z = t * 2.8; halo.rotation.x = Math.PI / 2.4 + Math.sin(t * 2) * .25; wings.forEach(o => o.w.rotation.z = o.s * (-1.15 + Math.sin(t * 8) * .25)); } };
+}
+// ---- عدو جديد: فارس الدرع الثقيل (Knight) ----
+function bKnight() {
+  const g = new THREE.Group();
+  const steel = mat(0x4a526e, { shiny: true, sh: 95, sp: 0xc8d8ff }), dark = mat(0x1f2230, { shiny: true, sh: 60 }), trim = mat(0xe8b84a, { shiny: true, sh: 105, sp: 0xfff0b0 }), eye = eyeMat(0xff5a3a);
+  const legL = limb(.13, .55, steel, -.18, 1.0, 0), legR = limb(.13, .55, steel, .18, 1.0, 0);
+  [legL, legR].forEach(l => l.add(M(new THREE.BoxGeometry(.22, .16, .34), dark, 0, -.76, .07))); g.add(legL, legR);
+  const torso = M(new THREE.BoxGeometry(.76, .74, .46), steel, 0, 1.42, 0); g.add(torso);
+  g.add(M(new THREE.BoxGeometry(.18, .66, .5), trim, 0, 1.42, .01));
+  g.add(M(new THREE.BoxGeometry(.8, .12, .5), dark, 0, 1.06, 0));
+  for (const s of [-1, 1]) {
+    const pd = M(sph(.26, 8, 6), steel, s * .5, 1.72, 0); pd.scale.set(1.15, .8, 1.1); g.add(pd);
+    g.add(M(cone(.08, .28, 4), trim, s * .56, 1.94, 0));
+  }
+  const head = new THREE.Group(); head.position.set(0, 2.04, 0); g.add(head);
+  head.add(M(cyl(.22, .25, .42, 8), steel, 0, .06, 0));
+  head.add(M(new THREE.BoxGeometry(.34, .08, .1), eye, 0, .06, .22));
+  const plume = M(cone(.1, .45, 5), mat(0xc0283a), 0, .42, -.05); plume.rotation.x = -.3; head.add(plume);
+  const armL = limb(.1, .52, dark, -.48, 1.68, 0), armR = limb(.1, .52, dark, .48, 1.68, 0);
+  // heavy tower shield on left arm
+  const shd = new THREE.Group(); shd.position.set(-.12, -.38, .2);
+  shd.add(M(new THREE.BoxGeometry(.68, 1.12, .12), steel));
+  shd.add(M(new THREE.BoxGeometry(.54, .96, .14), dark));
+  shd.add(M(new THREE.BoxGeometry(.14, .82, .16), trim));
+  shd.add(M(new THREE.BoxGeometry(.42, .14, .16), trim));
+  armL.add(shd);
+  // broad halberd/sword on right arm
+  const sw = new THREE.Group(); sw.position.set(0, -.58, .08); sw.rotation.x = Math.PI / 2;
+  sw.add(M(cyl(.04, .04, .32, 6), dark));
+  sw.add(M(new THREE.BoxGeometry(.14, 1.25, .045), mat(0xd8e2f0, { shiny: true, sh: 110, e: 0xff6a2a, ei: .35 }), 0, .78, 0));
+  armR.add(sw);
+  g.add(armL, armR);
+  return { g, anim: (e, t) => {
+    legL.rotation.x = Math.sin(t * 7) * .5 * e.moving; legR.rotation.x = -Math.sin(t * 7) * .5 * e.moving;
+    armL.rotation.x = e.state === 'guard' || e.state === 'chase' ? -1.15 : -.6;
+    armR.rotation.x = e.state === 'wind' ? -2.45 : e.state === 'charge' ? -1.3 : Math.sin(t * 5) * .2 * e.moving;
+    head.rotation.x = e.state === 'charge' ? .25 : 0;
+  } };
 }
 function bDragon() {
   const g = new THREE.Group(), inner = new THREE.Group(); g.add(inner);
-  const sc = mat(0xa3202a, { r: .45, m: .2 }), dk = mat(0x5a0f18, { r: .5 }), belly = mat(0xe8b25a, { r: .6 }), eye = eyeMat(0xffe14a);
-  const body = M(cap(.85, 1.8), sc, 0, 0, 0); body.rotation.x = Math.PI / 2; inner.add(body);
-  const bel = M(cap(.7, 1.6), belly, 0, -.25, .05); bel.rotation.x = Math.PI / 2; inner.add(bel);
-  const neck = M(cap(.38, 1.1), sc, 0, .7, 1.7); neck.rotation.x = 1.0; inner.add(neck);
-  const head = new THREE.Group(); head.position.set(0, 1.28, 2.62); inner.add(head);
-  const hd = M(sph(.5), sc, 0, 0, 0); hd.scale.set(1, .8, 1.3); head.add(hd);
-  const sn = M(cap(.24, .5), sc, 0, -.12, .75); sn.rotation.x = Math.PI / 2; head.add(sn);
-  for (const s of [-1, 1]) { const h = M(cone(.09, .75, 8), dk, s * .26, .42, -.1); h.rotation.x = -.7; head.add(h); head.add(M(sph(.07), eye, s * .28, .12, .42)); }
+  const sc = mat(0x9e1d2a, { shiny: true, sh: 75, sp: 0xffa060 }), dk = mat(0x4a0b16, { shiny: true, sh: 50 }), belly = mat(0xf0b85a), eye = eyeMat(0xffe14a), lava = eyeMat(0xff6a1a);
+  const body = M(cap(.88, 1.9), sc, 0, 0, 0); body.rotation.x = Math.PI / 2; inner.add(body);
+  const bel = M(cap(.72, 1.65), belly, 0, -.26, .05); bel.rotation.x = Math.PI / 2; inner.add(bel);
+  const chestCore = M(new THREE.OctahedronGeometry(.44), lava, 0, .1, 1.05); chestCore.castShadow = false; inner.add(chestCore);
+  const neck = M(cap(.39, 1.15), sc, 0, .72, 1.72); neck.rotation.x = 1.0; inner.add(neck);
+  const head = new THREE.Group(); head.position.set(0, 1.32, 2.66); inner.add(head);
+  const hd = M(sph(.52, 10, 8), sc, 0, 0, 0); hd.scale.set(1.02, .82, 1.36); head.add(hd);
+  const sn = M(cap(.25, .56), sc, 0, -.12, .78); sn.rotation.x = Math.PI / 2; head.add(sn);
+  const jaw = M(new THREE.BoxGeometry(.36, .16, .62), dk, 0, -.3, .62); head.add(jaw);
+  for (const s of [-1, 1]) {
+    const h = M(cone(.1, .92, 6), dk, s * .28, .48, -.12); h.rotation.x = -.78; h.rotation.z = s * -.22; head.add(h);
+    head.add(M(sph(.08, 6, 5), eye, s * .28, .12, .44));
+    const crest = M(cone(.07, .52, 5), lava, s * .34, .08, -.2); crest.rotation.z = s * -1.1; head.add(crest);
+  }
   const tail = new THREE.Group(); tail.position.set(0, 0, -1.5); inner.add(tail);
-  const tc = M(cone(.55, 3.0, 12), sc, 0, 0, -1.4); tc.rotation.x = -Math.PI / 2; tail.add(tc);
-  const wsh = new THREE.Shape(); wsh.moveTo(0, 0); [[.8, 1.3], [1.8, 1.0], [2.4, 1.6], [3.2, .2], [2.6, -.3], [1.8, -.8], [1, -.7]].forEach(p => wsh.lineTo(p[0], p[1])); wsh.closePath();
+  const tc = M(cone(.58, 3.2, 10), sc, 0, 0, -1.45); tc.rotation.x = -Math.PI / 2; tail.add(tc);
+  const tip = M(new THREE.OctahedronGeometry(.36), lava, 0, .1, -3.05); tail.add(tip);
+  const wsh = new THREE.Shape(); wsh.moveTo(0, 0); [[.8, 1.35], [1.9, 1.05], [2.6, 1.7], [3.4, .25], [2.7, -.3], [1.85, -.82], [1, -.7]].forEach(p => wsh.lineTo(p[0], p[1])); wsh.closePath();
   const wings = [];
   for (const s of [-1, 1]) {
-    const pv = new THREE.Group(); pv.position.set(s * .7, .75, .2);
-    const w = M(new THREE.ShapeGeometry(wsh), mat(0x7a1020, { r: .6, side: THREE.DoubleSide, e: 0x300408, ei: .8 }), 0, 0, 0); w.rotation.x = -Math.PI / 2; w.scale.set(s * 1.3, 1.3, 1.3);
-    pv.add(w); inner.add(pv); wings.push({ pv, s });
+    const pv = new THREE.Group(); pv.position.set(s * .72, .78, .2);
+    const w = M(new THREE.ShapeGeometry(wsh), mat(0x7a1020, { side: THREE.DoubleSide, e: 0x450810, ei: .95 }), 0, 0, 0); w.rotation.x = -Math.PI / 2; w.scale.set(s * 1.36, 1.36, 1.36);
+    const bone = M(cyl(.09, .05, 3.4, 6), dk, s * 1.5, .05, .35); bone.rotation.z = s * -1.25; bone.rotation.y = s * .25;
+    pv.add(w, bone); inner.add(pv); wings.push({ pv, s });
   }
-  [[-.6, 1], [.6, 1], [-.6, -1], [.6, -1]].forEach(p => { const l = limb(.22, .5, sc, p[0], -.3, p[1] * 1.0); inner.add(l); });
-  for (let i = 0; i < 7; i++) { const sp2 = M(cone(.12, .45, 8), dk, 0, .9, 1.4 - i * .55); inner.add(sp2); }
-  g.scale.setScalar(1.5);
-  return { g, anim: (e, t) => { wings.forEach(w => w.pv.rotation.z = w.s * (Math.sin(t * 5) * .55)); inner.position.y = Math.sin(t * 2) * .15; tail.rotation.y = Math.sin(t * 2.5) * .35; head.rotation.x = e.state === 'dwind' ? -.4 : Math.sin(t * 1.5) * .05; } };
+  [[-.6, 1], [.6, 1], [-.6, -1], [.6, -1]].forEach(p => { const l = limb(.23, .52, sc, p[0], -.3, p[1] * 1.02); inner.add(l); });
+  for (let i = 0; i < 7; i++) { const sp2 = M(cone(.13, .52, 6), i % 2 ? dk : lava, 0, .95, 1.45 - i * .55); inner.add(sp2); }
+  g.scale.setScalar(1.54);
+  return { g, anim: (e, t) => { wings.forEach(w => w.pv.rotation.z = w.s * (Math.sin(t * (e.phase >= 2 ? 6.5 : 5)) * .58)); inner.position.y = Math.sin(t * 2.2) * .16; tail.rotation.y = Math.sin(t * 2.6) * .36; jaw.rotation.x = e.state === 'dwind' ? .45 : Math.sin(t * 1.8) * .06; head.rotation.x = e.state === 'dwind' ? -.42 : Math.sin(t * 1.5) * .05; } };
 }
 function bDino() {
-  const g = new THREE.Group(), sk = mat(0x5a6b3a, { r: .75 }), ar = mat(0x3a3a46, { r: .4, m: .6 }), li = mat(0xb8c08a, { r: .8 });
-  const body = M(sph(1.2), sk, 0, 2.3, 0); body.scale.set(1, 1.05, 1.7); g.add(body);
-  const neck = M(cap(.6, .8), sk, 0, 3.0, 1.7); neck.rotation.x = .9; g.add(neck);
-  const head = new THREE.Group(); head.position.set(0, 3.6, 2.5); g.add(head);
-  const hd = M(sph(.8), sk, 0, 0, 0); hd.scale.set(.9, .85, 1.5); head.add(hd);
-  const jaw = M(sph(.6), li, 0, -.5, .3); jaw.scale.set(.85, .4, 1.6); head.add(jaw);
-  for (let i = 0; i < 6; i++) { const th = M(cone(.07, .3, 6), mat(0xffffff), (i % 2 ? .22 : -.22), -.32, .5 + Math.floor(i / 2) * .3); th.rotation.x = Math.PI; head.add(th); }
-  for (const s of [-1, 1]) { head.add(M(sph(.1), eyeMat(0xffd000), s * .45, .2, .45)); const hr = M(cone(.12, .5, 8), ar, s * .35, .6, .1); hr.rotation.x = -.5; head.add(hr); }
-  for (let i = 0; i < 7; i++) { const pl = M(cone(.4, 1.0, 8), ar, 0, 3.55 - i * .09, 1.4 - i * .55); pl.scale.x = .7; g.add(pl); }
-  for (const s of [-1, 1]) { const a = limb(.14, .45, sk, s * .85, 2.4, 1.5); a.rotation.x = -.6; g.add(a); g.add(M(cone(.2, .7, 8), ar, s * 1.15, 3.0, .2)); }
+  const g = new THREE.Group(), sk = mat(0x4c6438), ar = mat(0x323646, { shiny: true, sh: 85, sp: 0xaab8d8 }), gold = mat(0xd8a83c, { shiny: true, sh: 90 }), li = mat(0xb8c68a), eye = eyeMat(0xffd020);
+  const body = M(sph(1.22, 10, 8), sk, 0, 2.32, 0); body.scale.set(1.02, 1.08, 1.72); g.add(body);
+  // armored chest saddle
+  const sad = M(new THREE.BoxGeometry(2.1, .95, 1.8), ar, 0, 2.8, -.1); g.add(sad);
+  const neck = M(cap(.6, .84), sk, 0, 3.04, 1.72); neck.rotation.x = .9; g.add(neck);
+  const head = new THREE.Group(); head.position.set(0, 3.62, 2.55); g.add(head);
+  const hd = M(sph(.82, 10, 8), sk, 0, 0, 0); hd.scale.set(.92, .85, 1.52); head.add(hd);
+  const visor = M(new THREE.BoxGeometry(1.18, .28, .92), ar, 0, .38, .35); head.add(visor);
+  const jaw = M(sph(.6, 8, 6), li, 0, -.5, .32); jaw.scale.set(.85, .4, 1.62); head.add(jaw);
+  for (let i = 0; i < 6; i++) { const th = M(cone(.075, .34, 5), mat(0xffffff), (i % 2 ? .24 : -.24), -.32, .52 + Math.floor(i / 2) * .32); th.rotation.x = Math.PI; head.add(th); }
+  for (const s of [-1, 1]) { head.add(M(sph(.11, 6, 5), eye, s * .46, .2, .46)); const hr = M(cone(.13, .62, 6), gold, s * .38, .68, .12); hr.rotation.x = -.55; head.add(hr); }
+  for (let i = 0; i < 7; i++) { const pl = M(cone(.42, 1.12, 6), i % 2 ? ar : gold, 0, 3.6 - i * .09, 1.4 - i * .56); pl.scale.x = .68; g.add(pl); }
+  for (const s of [-1, 1]) { const a = limb(.15, .46, sk, s * .88, 2.4, 1.5); a.rotation.x = -.6; g.add(a); g.add(M(cone(.22, .78, 6), ar, s * 1.18, 3.05, .2)); }
   const legs = [];
-  for (const s of [-1, 1]) { const l = limb(.42, 1.0, sk, s * .85, 1.9, -.1); const ft2 = M(sph(.5), sk, 0, -1.9, .3); ft2.scale.set(1, .6, 1.4); l.add(ft2); g.add(l); legs.push(l); }
+  for (const s of [-1, 1]) { const l = limb(.44, 1.02, sk, s * .88, 1.92, -.1); const ft2 = M(sph(.52, 8, 6), ar, 0, -1.9, .32); ft2.scale.set(1, .58, 1.42); l.add(ft2); g.add(l); legs.push(l); }
   const tail = new THREE.Group(); tail.position.set(0, 2.2, -1.8); g.add(tail);
-  const tc = M(cone(.85, 4, 12), sk, 0, 0, -2.0); tc.rotation.x = -Math.PI / 2; tail.add(tc);
-  g.scale.setScalar(1.4);
-  return { g, anim: (e, t) => { legs[0].rotation.x = Math.sin(t * 5) * .5 * e.moving; legs[1].rotation.x = -Math.sin(t * 5) * .5 * e.moving; tail.rotation.y = Math.sin(t * 2) * .25; head.rotation.x = e.state === 'cwind' ? .4 : e.state === 'stun' ? .5 + Math.sin(t * 15) * .1 : Math.sin(t * 1.5) * .05; g.position.y = 0; } };
+  const tc = M(cone(.88, 4.1, 10), sk, 0, 0, -2.0); tc.rotation.x = -Math.PI / 2; tail.add(tc);
+  tail.add(M(new THREE.OctahedronGeometry(.48), gold, 0, 0, -4.0));
+  g.scale.setScalar(1.42);
+  return { g, anim: (e, t) => { legs[0].rotation.x = Math.sin(t * 5.2) * .52 * e.moving; legs[1].rotation.x = -Math.sin(t * 5.2) * .52 * e.moving; tail.rotation.y = Math.sin(t * 2.2) * .28; head.rotation.x = e.state === 'cwind' ? .42 : e.state === 'stun' ? .52 + Math.sin(t * 15) * .1 : Math.sin(t * 1.5) * .05; jaw.rotation.x = e.state === 'cwind' ? .35 : 0; } };
 }
 function bGolem() {
-  const g = new THREE.Group(), rk = mat(0x716c7e, { r: .95, flat: true }), moss = mat(0x4a7a3a, { r: 1 });
-  const tor = M(sph(1.1, 14, 10), rk, 0, 3.0, 0); tor.scale.set(1.3, 1.5, 1.0); g.add(tor);
-  const core = M(new THREE.OctahedronGeometry(.5), mat(0xff8a2a, { e: 0xff6a10, ei: 3 }), 0, 3.2, .95); core.scale.y = 1.4; g.add(core);
-  g.add(M(sph(.55, 12, 9), rk, 0, 4.95, .1));
-  for (const s of [-1, 1]) g.add(M(sph(.1), eyeMat(0xff8a2a), s * .22, 5.0, .6));
+  const g = new THREE.Group(), rk = mat(0x625e74, { flat: true }), rune = mat(0xff8a2a, { e: 0xff6a10, ei: 2.8, shiny: true }), moss = mat(0x4a7a3a);
+  const tor = M(new THREE.DodecahedronGeometry(1.22, 0), rk, 0, 3.05, 0); tor.scale.set(1.28, 1.38, .96); g.add(tor);
+  const core = M(new THREE.OctahedronGeometry(.54), rune, 0, 3.22, .95); core.scale.y = 1.4; g.add(core);
+  const halo = M(new THREE.TorusGeometry(.88, .06, 5, 16), rune, 0, 3.22, .88); g.add(halo);
+  g.add(M(new THREE.DodecahedronGeometry(.62, 0), rk, 0, 4.98, .12));
+  for (const s of [-1, 1]) g.add(M(sph(.11, 6, 5), eyeMat(0xffa83a), s * .24, 5.02, .62));
   const arms = [];
-  for (const s of [-1, 1]) { g.add(M(sph(.7, 12, 9), rk, s * 1.65, 4.0, 0)); const a = limb(.4, 1.3, rk, s * 1.65, 4.0, 0); a.add(M(sph(.65, 12, 9), rk, 0, -2.3, 0)); g.add(a); arms.push(a); }
+  for (const s of [-1, 1]) { g.add(M(new THREE.DodecahedronGeometry(.74, 0), rk, s * 1.72, 4.02, 0)); const a = limb(.42, 1.32, rk, s * 1.72, 4.02, 0); a.add(M(new THREE.DodecahedronGeometry(.68, 0), rk, 0, -2.35, 0)); a.add(M(new THREE.OctahedronGeometry(.22), rune, 0, -2.35, .52)); g.add(a); arms.push(a); }
   const legs = [];
-  for (const s of [-1, 1]) { const l = limb(.5, 1.0, rk, s * .65, 1.9, 0); const ft2 = M(sph(.6, 12, 9), rk, 0, -2.0, .2); ft2.scale.set(1, .55, 1.3); l.add(ft2); g.add(l); legs.push(l); }
-  [[.8, 4.1, .6], [-1.1, 3.4, .5], [.2, 2.4, .9]].forEach(p => g.add(M(sph(.3, 8, 6), moss, p[0], p[1], p[2])));
-  g.scale.setScalar(1.2);
-  return { g, anim: (e, t) => { legs[0].rotation.x = Math.sin(t * 3) * .35 * e.moving; legs[1].rotation.x = -Math.sin(t * 3) * .35 * e.moving; const up = e.state === 'gwind'; arms[0].rotation.x = up ? -2.8 : Math.sin(t * 3) * .2 * e.moving - .1; arms[1].rotation.x = up ? -2.8 : -Math.sin(t * 3) * .2 * e.moving - .1; core.scale.setScalar(1 + Math.sin(t * 4) * .15); } };
+  for (const s of [-1, 1]) { const l = limb(.52, 1.0, rk, s * .68, 1.92, 0); const ft2 = M(sph(.62, 8, 6), rk, 0, -2.0, .2); ft2.scale.set(1, .55, 1.3); l.add(ft2); g.add(l); legs.push(l); }
+  [[.8, 4.1, .6], [-1.1, 3.4, .5], [.2, 2.4, .9]].forEach(p => g.add(M(sph(.32, 6, 5), moss, p[0], p[1], p[2])));
+  g.scale.setScalar(1.22);
+  return { g, anim: (e, t) => { legs[0].rotation.x = Math.sin(t * 3) * .35 * e.moving; legs[1].rotation.x = -Math.sin(t * 3) * .35 * e.moving; const up = e.state === 'gwind'; arms[0].rotation.x = up ? -2.85 : Math.sin(t * 3) * .22 * e.moving - .1; arms[1].rotation.x = up ? -2.85 : -Math.sin(t * 3) * .22 * e.moving - .1; core.scale.setScalar(1 + Math.sin(t * 4) * .16); halo.rotation.z = t * 1.2; } };
 }
 function bKing() {
-  const sk = bSkeleton(0xcdd0e8, true), g = sk.g, gold = mat(0xffd23f, { m: .8, r: .3, e: 0x553300 });
-  const crown = M(new THREE.TorusGeometry(.2, .035, 8, 20), gold, 0, 2.17, 0); crown.rotation.x = Math.PI / 2; g.add(crown);
-  for (let i = 0; i < 5; i++) { const a = i / 5 * TAU; g.add(M(cone(.045, .22, 6), gold, Math.sin(a) * .2, 2.3, Math.cos(a) * .2)); }
-  const robe = M(cyl(.33, .55, 1.1, 18, 1), mat(0x2a1850, { r: .8, side: THREE.DoubleSide }), 0, .65, 0); g.add(robe);
-  const capeG = new THREE.PlaneGeometry(.95, 1.5, 1, 4); capeG.translate(0, -.75, 0);
-  const cp = new THREE.Group(); cp.position.set(0, 1.85, -.25); cp.add(new THREE.Mesh(capeG, mat(0x5a1fa0, { side: THREE.DoubleSide, r: .8, e: 0x1a0540, ei: .6 }))); g.add(cp);
+  const sk = bSkeleton(0xd8d8ee, true), g = sk.g, gold = mat(0xffd23f, { shiny: true, sh: 110, e: 0x664400, ei: .45 }), violet = eyeMat(0xb84dff);
+  const crown = M(new THREE.TorusGeometry(.21, .038, 6, 16), gold, 0, 2.2, 0); crown.rotation.x = Math.PI / 2; g.add(crown);
+  for (let i = 0; i < 6; i++) { const a = i / 6 * TAU; g.add(M(cone(.045, .26, 5), gold, Math.sin(a) * .2, 2.34, Math.cos(a) * .2)); }
+  const halo = M(new THREE.TorusGeometry(.68, .025, 5, 20), violet, 0, 2.15, -.18); g.add(halo);
+  const robe = M(cyl(.34, .6, 1.15, 14, 1), mat(0x281652, { side: THREE.DoubleSide }), 0, .66, 0); g.add(robe);
+  const capeG = new THREE.PlaneGeometry(.98, 1.55, 1, 3); capeG.translate(0, -.78, 0);
+  const cp = new THREE.Group(); cp.position.set(0, 1.88, -.26); cp.add(new THREE.Mesh(capeG, mat(0x5a1fa0, { side: THREE.DoubleSide, e: 0x220850, ei: .7 }))); g.add(cp);
   const sw = new THREE.Group(); sw.position.set(0, -.6, 0); sw.rotation.x = Math.PI / 2;
-  sw.add(M(cyl(.04, .04, .35, 8), mat(0x222222), 0, 0, 0));
-  sw.add(M(new THREE.BoxGeometry(.14, 1.5, .04), mat(0x2a1850, { e: 0xa030ff, ei: 1.5, m: .8, r: .3 }), 0, .95, 0));
+  sw.add(M(cyl(.042, .042, .38, 6), mat(0x22222e)));
+  sw.add(M(new THREE.BoxGeometry(.36, .08, .1), gold, 0, .2, 0));
+  sw.add(M(new THREE.BoxGeometry(.16, 1.65, .045), mat(0x3a1868, { shiny: true, e: 0xb038ff, ei: 1.7 }), 0, 1.02, 0));
   sk.armR.add(sw);
-  const aura = M(sph(1.4, 16, 12), mat(0xa030ff, { e: 0xa030ff, ei: .6, tr: true, op: .12 }), 0, 1.4, 0); aura.castShadow = false; g.add(aura);
-  g.scale.setScalar(2.2);
+  const aura = M(new THREE.TorusGeometry(1.15, .04, 5, 22), violet, 0, .14, 0); aura.rotation.x = Math.PI / 2; aura.castShadow = false; g.add(aura);
+  g.scale.setScalar(2.26);
   const base = sk.anim;
-  return { g, anim: (e, t) => { base(e, t); cp.rotation.x = .15 + e.moving * .4 + Math.sin(t * 3) * .08; aura.scale.setScalar(1 + Math.sin(t * 2) * .08); } };
+  return { g, anim: (e, t) => { base(e, t); cp.rotation.x = .15 + e.moving * .42 + Math.sin(t * 3) * .08; halo.rotation.z = t * 1.4; aura.rotation.z = -t * 1.1; } };
 }
 
 const ET = {
@@ -815,6 +1108,8 @@ const ET = {
   wolf: { hp: 70, dmg: 9, spd: 6.4, r: .9, reach: 1.9, gold: 3, atkCd: 1.0, build: bWolf, col: 0x8a8a9a },
   skeleton: { hp: 60, dmg: 8, spd: 3.2, r: .6, reach: 0, gold: 4, atkCd: 2.2, build: () => bSkeleton(), col: 0xe8e4d4 },
   zombie: { hp: 170, dmg: 14, spd: 2.2, r: .85, reach: 1.9, gold: 5, atkCd: 1.3, build: bZombie, col: 0x7fa868 },
+  wisp: { hp: 55, dmg: 11, spd: 4.5, r: .72, reach: 0, gold: 6, atkCd: 2.0, build: bWisp, col: 0x4ae0ff },
+  knight: { hp: 220, dmg: 18, spd: 3.0, r: 1.05, reach: 2.35, gold: 9, atkCd: 1.55, build: bKnight, col: 0xc8a24a },
   dragon: { spd: 5, build: bDragon, boss: true, col: 0xff5a2a },
   dino: { spd: 4, build: bDino, boss: true, col: 0x9ab04a },
   golem: { spd: 2.6, build: bGolem, boss: true, col: 0xff8a2a },
@@ -1450,14 +1745,14 @@ function fixSave() {
 fixSave();
 function rollRarity(floor = 0, boost = 0) {
   const w = RAR.map((r, i) => r.w * (i >= 2 ? 1 + boost : 1)), tot = w.reduce((a, b) => a + b, 0);
-  let x = Math.random() * tot, r = 0; for (; r < 4; r++) { x -= w[r]; if (x < 0) break; }
+  let x = Math.random() * tot, r = 0; for (; r < RAR.length - 1; r++) { x -= w[r]; if (x < 0) break; }
   return Math.max(r, floor);
 }
 function makeItem(kind, d, r, type) {
   if (kind === 'weapon' && !type) type = pick(Object.keys(WT));
   const L = NAMES[type || kind], nm = pick(L);
   const it = { id: S.nid++, kind, type: type || null, d, r, lv: 0, aff: [], name: kind === 'weapon' ? WT[type].name + ' ' + nm : nm };
-  if (kind === 'weapon') { const n = r >= 4 ? 2 : r >= 2 ? 1 : 0; it.aff = shuffle(Object.keys(AFX)).slice(0, n); }
+  if (kind === 'weapon') { const n = r >= 5 ? 3 : r >= 4 ? 2 : r >= 2 ? 1 : 0; it.aff = shuffle(Object.keys(AFX)).slice(0, n); }
   return it;
 }
 function randItem(d, floor = 0, boost = 0, kind) {
@@ -1519,6 +1814,7 @@ function giveXP(n) {
 const scaleFor = s => ({ hp: Math.pow(1.12, s - 1), dmg: Math.pow(1.085, s - 1), gold: Math.pow(1.11, s - 1), xp: Math.pow(1.09, s - 1) });
 
 function rebuildHero() {
+  const hadHero = !!HERO;
   if (HERO) {
     scene.remove(HERO.root);
     if (HERO.trail) {
@@ -1527,9 +1823,15 @@ function rebuildHero() {
       HERO.trail.mesh.material?.dispose();
     }
   }
-  HERO = buildHero(S.look, curItem('weapon'), S.dun.filter(d => d.cleared).length);
+  const wi = curItem('weapon');
+  HERO = buildHero(S.look, wi, S.dun.filter(d => d.cleared).length);
   addBlobShadow(HERO.root, .72, .05);
   scene.add(HERO.root); HERO.root.position.set(P.x, 0, P.z); HERO.root.rotation.y = P.yaw;
+  if (hadHero && (mode === 'play' || mode === 'lobby')) {
+    const col = wi ? RAR[wi.r].col : 0x7fe8ff;
+    ringFx(P.x, P.z, .35, 2.5, col, .35, .75);
+    burst(P.x, 1.15, P.z, 10, col, 4.5, .45);
+  }
 }
 const bossAlive = () => enemies.some(e => e.boss);
 function toast(t) { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 2400); }
@@ -1552,6 +1854,11 @@ function lightningFx(x1, y1, z1, x2, y2, z2, col = 0xbfe8ff) {
 }
 function slashFx(fin) {
   const W = ST.W, col = wcol(), isSpear = W === WT.spear;
+  if (W === WT.staff) {
+    ringFx(P.x, P.z, .5, fin ? 4.8 : 2.3, col, fin ? .42 : .24, .8);
+    if (fin) sprite(P.x + Math.sin(P.yaw) * 1.1, 1.5, P.z + Math.cos(P.yaw) * 1.1, col, 3.2, .32, starTex);
+    return;
+  }
   if (isSpear) {
     const L = ST.reach * (fin ? 1.4 : 1) + 1, g = new THREE.PlaneGeometry(fin ? 1.1 : .55, L); g.translate(0, L / 2, 0);
     const m = new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: .85, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending });
@@ -1637,7 +1944,8 @@ const SW = { // مفاتيح الضربات: [رفع، نهاية، التفاف
   dagger: [[-2.2, -.5, .4, -.5, .2], [-.3, -2.2, -.5, .6, .2], [-2.6, .2, 0, 0, .4]],
   axe: [[-3.1, -.3, .7, -.7, .3], [-.1, -2.9, -.7, .8, .25], [-3.5, .5, 0, 0, .5]],
   spear: [[-.9, -1.6, 0, 0, .1], [-.9, -1.6, .2, -.2, .1], [-.7, -1.7, 0, 0, .2]],
-  hammer: [[-3.4, -.1, 0, 0, .45], [-3.4, -.1, .3, -.3, .45], [-3.6, .2, 0, 0, .6]]
+  hammer: [[-3.4, -.1, 0, 0, .45], [-3.4, -.1, .3, -.3, .45], [-3.6, .2, 0, 0, .6]],
+  staff: [[-2.0, -1.1, .2, -.2, .12], [-1.7, -1.2, -.2, .2, .12], [-2.7, -.8, 0, 0, .24]]
 };
 function stepFx(side) {
   const surf = lobby.visible && Math.hypot(P.x, P.z) > 30.5 ? 'grass' : 'stone';
@@ -1656,7 +1964,7 @@ function animHero(dt, t, moveAmt, running) {
   const yd = turnDiff(P.yaw, AN.lastYaw) / Math.max(dt, .001); AN.lastYaw = P.yaw; AN.turn = lerp(AN.turn, clamp(yd * .035, -.3, .3), Math.min(1, dt * 7));
   const sw = Math.sin(ph) * sp * 1;
   h.legL.rotation.x = sw; h.legR.rotation.x = -sw;
-  h.legL.position.y = .98 + Math.max(0, Math.cos(ph)) * .07 * sp; h.legR.position.y = .98 + Math.max(0, -Math.cos(ph)) * .07 * sp;
+  h.legL.position.y = .92 + Math.max(0, Math.cos(ph)) * .07 * sp; h.legR.position.y = .92 + Math.max(0, -Math.cos(ph)) * .07 * sp;
   h.armL.rotation.x = -sw * .85 + Math.sin(t * 2 + 1) * .04 * idle; h.armL.rotation.z = -.1 - idle * .04;
   h.armR.rotation.x = sw * .7 - .28 + Math.sin(t * 2) * .04 * idle; h.armR.rotation.z = .12;
   h.body.scale.y = 1 + Math.sin(t * 2) * .01 * idle + AN.sq; AN.sq = lerp(AN.sq, 0, Math.min(1, dt * 12));
@@ -1684,17 +1992,55 @@ function animHero(dt, t, moveAmt, running) {
     if (wt === 'hammer' && k > st - .03 && k < st + .05) AN.sq = .05;
   }
   if (P.hurtT > 0) { P.hurtT -= dt; const k = P.hurtT / .35; h.body.rotation.x -= .4 * k; h.body.position.z -= .18 * k; h.head && (h.head.rotation.x -= .3 * k); h.armL.rotation.x -= 1 * k; h.armR.rotation.x -= .7 * k; }
+  // رمش عيني الرون المتوهجتين + دوران حلقة الطاقة الخلفية
+  if (h.eyeMeshes) {
+    h.blinkT -= dt;
+    const ey = h.blinkT < .11 ? .08 : 1;
+    for (const em of h.eyeMeshes) em.scale.y = ey;
+    if (h.blinkT <= 0) h.blinkT = rand(2.8, 5.4);
+  }
+  if (h.runeRing) { h.runeRing.rotation.z = t * .9; h.runeRing.position.y = 1.56 + Math.sin(t * 2.4) * .045; }
   const r = ST.w ? ST.w.r : 0;
   if (r >= 3 && h.tip) {
     h.tip.getWorldPosition(tv);
-    if (r === 4) { for (let i = 0; i < 2; i++) emit(tv.x + rand(-.1, .1), tv.y + rand(-.1, .1), tv.z + rand(-.1, .1), rand(-.5, .5), rand(1, 2.5), rand(-.5, .5), Math.random() < .5 ? 0xff5a1a : 0xffb02a, .5, -1); }
-    else if (Math.random() < .4) emit(tv.x, tv.y, tv.z, rand(-.3, .3), rand(.2, 1), rand(-.3, .3), 0xffe27a, .5, 0);
+    if (r >= 5) {
+      if (Math.random() < .8) emit(tv.x + rand(-.14, .14), tv.y + rand(-.14, .14), tv.z + rand(-.14, .14), rand(-.6, .6), rand(1, 2.8), rand(-.6, .6), pick([0xc86bff, 0x7fe8ff, 0xffd23f]), .55, -1);
+    } else if (r === 4) {
+      for (let i = 0; i < 2; i++) emit(tv.x + rand(-.1, .1), tv.y + rand(-.1, .1), tv.z + rand(-.1, .1), rand(-.5, .5), rand(1, 2.5), rand(-.5, .5), Math.random() < .5 ? 0xff5a1a : 0xffb02a, .5, -1);
+    } else if (Math.random() < .4) emit(tv.x, tv.y, tv.z, rand(-.3, .3), rand(.2, 1), rand(-.3, .3), 0xffe27a, .5, 0);
+  }
+  // تحريك الرفيق الروحي + هجوم تلقائي بالأجرام السحرية
+  if (h.pet) {
+    const pt = h.pet;
+    pt.ang = (pt.ang || 0) + dt * 1.4;
+    pt.g.position.set(Math.cos(pt.ang) * .14 + .78, 1.98 + Math.sin(t * 3.1) * .12, -.32 + Math.sin(pt.ang) * .1);
+    pt.core.rotation.y = t * 2.4;
+    pt.ring.rotation.x = Math.PI / 2 + Math.sin(t * 2.2) * .4;
+    pt.ring.rotation.z = t * 2.8;
+    if (pt.wings) pt.wings.forEach((w, idx) => { w.rotation.z = -(w.userData.s ?? (idx === 0 ? -1 : 1)) * (0.95 + Math.sin(t * 9) * .3); });
+    if (mode === 'play' && enemies.length) {
+      pt.shotCd -= dt;
+      if (pt.shotCd <= 0) {
+        let best = null, bd = 19;
+        for (const e of enemies) { const d = Math.hypot(e.x - P.x, e.z - P.z); if (d < bd) { bd = d; best = e; } }
+        if (best) {
+          pt.shotCd = Math.max(1.25, 2.75 - r * .22);
+          pt.g.getWorldPosition(tv);
+          const dx = best.x - tv.x, dz = best.z - tv.z, d = Math.hypot(dx, dz) || 1;
+          const pCol = RAR[r]?.col || 0x7fe8ff;
+          const pg = new THREE.OctahedronGeometry(.22), pm = new THREE.MeshBasicMaterial({ color: pCol, transparent: true, opacity: .95 });
+          const orb = new THREE.Mesh(pg, pm); orb.position.set(tv.x, tv.y, tv.z); scene.add(orb);
+          pprojs.push({ m: orb, mat: pm, x: tv.x, z: tv.z, vx: dx / d * 22, vz: dz / d * 22, life: 1.1, dmg: ST.dmg * (.38 + r * .07), hit: new Set(), col: pCol, rad: .95, kb: 4, small: true });
+          burst(tv.x, tv.y, tv.z, 5, pCol, 2.5, .25);
+        } else pt.shotCd = .35;
+      }
+    }
   }
   updateTrail(dt, trail && mode !== 'ui' && mode !== 'paused');
 }
 
 // ================= الأعداء =================
-const XPB = { spider: 6, wolf: 9, skeleton: 8, zombie: 14 };
+const XPB = { spider: 6, wolf: 9, skeleton: 8, zombie: 14, wisp: 11, knight: 20 };
 function spawnEnemy(type, x, z, o = {}) {
   const def = ET[type], b = def.build(), st = o.stage || 1, sc = scaleFor(st), info = o.final || null;
   const w = new THREE.Group(); w.rotation.order = 'YXZ'; w.add(b.g); scene.add(w);
@@ -1799,6 +2145,45 @@ const AI = {
     strafeAI(e, dt, c, 6, 11);
     if (e.cd <= 0 && c.dist < 22) { e.cd = e.def.atkCd + rand(0, 1); e.state = 'wind'; e.st = .3; aimShoot(e, 1.6, 0, 15, e.dmg, 0xe8e4d4, .3, { arrow: true, life: 3 }); }
     if (e.state === 'wind') { e.st -= dt; if (e.st <= 0) e.state = 'chase'; }
+  },
+  wisp(e, dt, c) {
+    strafeAI(e, dt, c, 7, 13);
+    if (e.cd <= 0 && c.dist < 22) {
+      e.cd = e.def.atkCd + rand(0, .6);
+      if (c.dist < 14) { for (const a of [-.24, 0, .24]) aimShoot(e, 1.9, a, 12.5, e.dmg * .75, 0x4ae0ff, .28, { life: 2.8 }); }
+      else aimShoot(e, 1.9, 0, 13.5, e.dmg, 0x4ae0ff, .32, { life: 3.0 });
+      burst(e.x, 1.9, e.z, 6, 0x4ae0ff, 2.5, .28);
+    }
+  },
+  knight(e, dt, c) {
+    if (e.state === 'cwind') { e.st -= dt; if (e.st <= 0) { e.state = 'charge'; e.st = .55; e.hit = false; } return; }
+    if (e.state === 'charge') {
+      e.mvx = e.cdx * e.spd * 4.1; e.mvz = e.cdz * e.spd * 4.1; e.moving = 1;
+      if (c.dist < e.r + .85 && !e.hit) { e.hit = true; hurtPlayer(e.dmg * 1.3); }
+      e.st -= dt; if (e.st <= 0) { e.state = 'guard'; e.cd = 1.1; }
+      return;
+    }
+    if (e.state === 'wind') {
+      e.st -= dt;
+      if (e.st <= 0) {
+        ringFx(e.x, e.z, .6, 3.6, 0xffa84a, .28, .75);
+        if (c.dist < 3.6 + .6) hurtPlayer(e.dmg * 1.15);
+        e.state = 'guard';
+      }
+      return;
+    }
+    e.chT -= dt;
+    if (e.chT <= 0 && c.dist > 5.5 && c.dist < 14) {
+      e.chT = 5.5 + rand(0, 2); e.state = 'cwind'; e.st = .7; e.cdx = c.nx; e.cdz = c.nz;
+      lineFx(e.x, e.z, c.nx, c.nz, 13, 1.7, .7, 0xffa84a);
+      return;
+    }
+    if (c.dist > e.def.reach) {
+      e.state = 'guard'; e.mvx = c.nx * e.spd; e.mvz = c.nz * e.spd; e.moving = 1;
+    } else if (e.cd <= 0) {
+      e.state = 'wind'; e.st = .48; e.cd = e.def.atkCd;
+      ringFx(e.x, e.z, 3.5, 3.5, 0xffa84a, .48, .7);
+    } else e.state = 'guard';
   },
   dragon(e, dt, c) {
     const target = e.state === 'dive' ? 1.0 : e.state === 'dwind' ? 4.6 : 3.4;
@@ -1982,9 +2367,20 @@ function chainLightning(from, dmg) {
 }
 function dealDamage(e, dmg, o = {}) {
   if (!enemies.includes(e)) return;
+  const dx = e.x - P.x, dz = e.z - P.z, d = Math.hypot(dx, dz) || 1;
+  // صدّ درع الفارس الثقيل للهجمات الأمامية العادية
+  if (e.type === 'knight' && (e.state === 'guard' || e.state === 'chase') && !o.big && !o.noAff) {
+    const fdx = Math.sin(e.face), fdz = Math.cos(e.face);
+    const frontDot = (dx / d) * fdx + (dz / d) * fdz;
+    if (frontDot < -.35) {
+      dmg *= .45;
+      burst(e.x - dx / d * e.r * .7, e.y + 1.4, e.z - dz / d * e.r * .7, 8, 0x9ad7ff, 5, .3);
+      floatText(e.x + rand(-.25, .25), e.y + 2.6, e.z, 'صَدّ! 🛡️', '#9ad7ff', 16);
+      sfx.clang(.7);
+    }
+  }
   const crit = o.crit !== undefined ? o.crit : Math.random() < ST.crit; if (crit) { dmg *= ST.critMul; if (!o.noAff) sfx.crit(); }
   dmg *= rand(.92, 1.08); e.hp -= dmg; e.flash = .15; e.flinch = .12;
-  const dx = e.x - P.x, dz = e.z - P.z, d = Math.hypot(dx, dz) || 1;
   if (!e.boss || e.mini) { const kb = o.kb ?? 9; e.kx += dx / d * kb; e.kz += dz / d * kb; if (o.stun) { e.stun = Math.max(e.stun, o.stun); e.state = 'chase'; } }
   floatText(e.x + rand(-.4, .4), e.y + 2.2, e.z, fmt(dmg) + (crit ? '!' : ''), o.col || (crit ? '#ff9a3a' : '#ffffff'), crit || o.big ? 28 : 20);
   burst(e.x - dx / d * e.r * .5, e.y + 1.3, e.z - dz / d * e.r * .5, crit || o.big ? 14 : 8, o.fx || wcol(), 5, .45); hitFx(e, crit, o);
@@ -2009,6 +2405,22 @@ function doSwing() {
 function applyHits() {
   const W = ST.W, fin = P.cmb === 3, cm = W.combo[P.cmb - 1] * (fin ? ST.fin : 1);
   const fx = Math.sin(P.yaw), fz = Math.cos(P.yaw), col = wcol(), line = W === WT.spear;
+  if (W === WT.staff) {
+    const angles = fin ? [-.22, 0, .22] : [0];
+    for (const a of angles) {
+      const ya = P.yaw + a, sx = Math.sin(ya), sz = Math.cos(ya);
+      const pg = new THREE.OctahedronGeometry(fin ? .34 : .26), pm = new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: .95 });
+      const orb = new THREE.Mesh(pg, pm); orb.position.set(P.x + sx * 1.1, 1.35, P.z + sz * 1.1); scene.add(orb);
+      pprojs.push({ m: orb, mat: pm, x: P.x + sx * 1.1, z: P.z + sz * 1.1, vx: sx * 21, vz: sz * 21, life: .82, dmg: ST.dmg * cm * (fin ? .75 : 1), hit: new Set(), col, rad: fin ? 1.45 : 1.15, kb: fin ? 12 : 6, slow: fin ? 2.0 : 0, small: !fin });
+    }
+    if (fin) {
+      ringFx(P.x, P.z, .6, 5.0, col, .42, .8);
+      for (const e of enemies.slice()) if (Math.hypot(e.x - P.x, e.z - P.z) < 5.0 + e.r) { e.slowT = Math.max(e.slowT, 2.5); dealDamage(e, ST.dmg * cm * .55, { kb: 10, big: true, fx: col }); }
+      sfx.zap(); shake = Math.max(shake, .22);
+    } else tone(680 + P.cmb * 110, .14, 'triangle', .07, 320);
+    P.hits++; P.hitT = 2;
+    return;
+  }
   const reach = ST.reach * (fin && line ? 1.4 : 1), aoeR = fin ? (W.fin === 'quake' ? 6.2 : W.fin === 'ring' ? reach + 1.3 : 0) : 0;
   let hit = false;
   for (const e of enemies.slice()) {
@@ -2054,14 +2466,39 @@ function useSpecial() {
   } else if (t === 'hammer') {
     ringFx(P.x, P.z, .8, 8, col, .5, .9); ringFx(P.x, P.z, .5, 5, 0xaa8855, .4, .8); burst(P.x, .3, P.z, 50, 0xaa8855, 10, .8); shake = 1; sfx.clang(1); sfx.roar();
     for (const e of enemies.slice()) if (Math.hypot(e.x - P.x, e.z - P.z) < 8 + e.r) dealDamage(e, ST.dmg * 3, { kb: 22, stun: 1.6, big: true, fx: 0xaa8855 });
+  } else if (t === 'staff') {
+    sfx.levelup();
+    ringFx(P.x, P.z, .6, 8.5, col, .55, .85);
+    const baseTargets = enemies.slice().sort((a, b) => Math.hypot(a.x - P.x, a.z - P.z) - Math.hypot(b.x - P.x, b.z - P.z));
+    for (let i = 0; i < 5; i++) {
+      const en = baseTargets[i];
+      const ang = i / 5 * TAU + P.yaw, tx = en ? en.x : P.x + Math.sin(ang) * 5.2, tz = en ? en.z : P.z + Math.cos(ang) * 5.2;
+      ringFx(tx, tz, 3.0, 3.0, col, .35 + i * .1, .85);
+      setTimeout(() => {
+        if (mode !== 'play') return;
+        lightningFx(tx, 16, tz, tx, .2, tz, col);
+        burst(tx, 1.0, tz, 24, col, 8, .65);
+        sprite(tx, 1.4, tz, 0xffffff, 4.6, .35, starTex);
+        ringFx(tx, tz, .4, 3.6, 0xfff0aa, .35, .9);
+        sfx.zap(); shake = Math.max(shake, .32);
+        for (const e of enemies.slice()) if (Math.hypot(e.x - tx, e.z - tz) < 3.6 + e.r) { e.slowT = Math.max(e.slowT, 3.2); dealDamage(e, ST.dmg * 2.4, { kb: 12, stun: .5, big: true, fx: col }); }
+      }, 280 + i * 110);
+    }
   }
   hitStop = Math.max(hitStop, .05);
 }
 function updatePProjs(dt) {
   for (let i = pprojs.length - 1; i >= 0; i--) {
     const p = pprojs[i]; p.x += p.vx * dt; p.z += p.vz * dt; p.life -= dt; p.m.position.x = p.x; p.m.position.z = p.z; p.mat.opacity = Math.min(.9, p.life * 2.2);
-    emit(p.x, 1, p.z, rand(-1, 1), rand(0, 1), rand(-1, 1), p.col, .3, 0);
-    for (const e of enemies.slice()) if (!p.hit.has(e) && Math.hypot(e.x - p.x, e.z - p.z) < e.r + 1.7) { p.hit.add(e); dealDamage(e, p.dmg, { kb: 14, stun: .35, big: true }); }
+    if (p.small) p.m.rotation.y += dt * 9;
+    emit(p.x, p.m.position.y || 1, p.z, rand(-1, 1), rand(0, 1), rand(-1, 1), p.col, .28, 0);
+    const hr = p.rad || 1.7;
+    for (const e of enemies.slice()) if (!p.hit.has(e) && Math.hypot(e.x - p.x, e.z - p.z) < e.r + hr) {
+      p.hit.add(e);
+      if (p.slow) e.slowT = Math.max(e.slowT, p.slow);
+      dealDamage(e, p.dmg, { kb: p.kb ?? 14, stun: p.small ? 0 : .35, big: !p.small, fx: p.col });
+      if (p.small) { p.life = 0; break; }
+    }
     if (p.life <= 0 || Math.hypot(p.x, p.z) > roomR + 2 || inObs(p.x, p.z, 0)) { scene.remove(p.m); p.m.traverse(o => o.geometry && o.geometry.dispose()); p.mat.dispose(); pprojs.splice(i, 1); }
   }
 }
@@ -2320,7 +2757,7 @@ const UIS = {
       <div class="pips">${Array.from({ length: 10 }, (_, k) => `<i class="${k < dd.best && dd.cleared ? 'done' : k < dd.best - 1 ? 'done' : k === dd.best - 1 ? 'now' : ''}"></i>`).join('')}</div>
       <div class="stat"><span>الحالة</span><b>${!un ? '🔒 مقفل' : dd.cleared ? '✅ مكتمل' : '🔓 مفتوح'}</b></div>
       <div class="stat"><span>مستوى موصى</span><b class="${S.level < D.rec ? 'dn' : 'up'}">${D.rec}+</b></div>
-      <div class="stat"><span>الأعداء</span><b>${D.enemies.map(t => ({ skeleton: '💀', zombie: '🧟', spider: '🕷️', wolf: '🐺' })[t]).join(' ')}</b></div>
+      <div class="stat"><span>الأعداء</span><b>${D.enemies.map(t => ({ skeleton: '💀', zombie: '🧟', spider: '🕷️', wolf: '🐺', wisp: '✨', knight: '🛡️' })[t] || '👾').join(' ')}</b></div>
       <div class="stat"><span>الزعيم</span><b>${B.name}</b></div>
       <div class="stat"><span>المكافآت</span><b>${MATS[i].ic} ${MATS[i].n} • ${i < 2 ? MATS[i + 1].ic : '✨'} • سلاح ${RAR[2].n}+</b></div>
       ${un ? `<button class="btn${S.level < D.rec ? '' : ' green'}" data-act="enter" data-i="${i}" style="margin-top:6px">${dd.cleared ? '🔁 إعادة الدخول' : '⚔️ دخول'}</button>` : `<button class="btn dark" disabled>أكمل ${DUN[i - 1].name}</button>`}</div>`;
@@ -2579,7 +3016,7 @@ function noiseHit(dur, f0, f1, vol, type = 'bandpass', Q = 1, dest = null) {
   f.frequency.setValueAtTime(f0, t); if (f1) f.frequency.exponentialRampToValueAtTime(f1, t + dur); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
   s.connect(f); f.connect(g); g.connect(dest || sfxG); s.start(t, Math.random()); s.stop(t + dur + .02);
 }
-const SWM = { sword: [2000, 500, .15, .12], dagger: [3400, 1300, .09, .09], axe: [1000, 300, .22, .15], spear: [2400, 700, .2, .1], hammer: [600, 160, .3, .17] };
+const SWM = { sword: [2000, 500, .15, .12], dagger: [3400, 1300, .09, .09], axe: [1000, 300, .22, .15], spear: [2400, 700, .2, .1], hammer: [600, 160, .3, .17], staff: [2800, 1100, .18, .1] };
 sfx.swing = () => { const t = ST.w ? ST.w.type : 'sword', m = SWM[t], fin = P.cmb === 3; noiseHit(m[2] * (fin ? 1.4 : 1), m[0], m[1], m[3] * (fin ? 1.3 : 1), 'bandpass', 1.4); };
 sfx.hit = () => {
   const t = ST.w ? ST.w.type : 'sword';

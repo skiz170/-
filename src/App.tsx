@@ -109,7 +109,7 @@ export default function App() {
           </div>
           <h1>ملحمة المعبد العائم</h1>
           <p className="title-sub">
-            ثلاث دنجنات، زعماء أسطوريون بمراحل متعددة، بلدة عائمة حيّة، حدّاد وتاجر ومهام، وخمسة أنواع أسلحة بقدرات خاصة.
+            ثلاث دنجنات، زعماء أسطوريون بمراحل متعددة، بلدة عائمة حيّة، وحوش وفرسان جدد، رفيق روحي مقاتل، وستة أنواع أسلحة بقدرات خاصة وندرة خرافية.
           </p>
           <div className="title-meta" id="titleMeta" />
           <div className="title-actions">
@@ -128,11 +128,11 @@ export default function App() {
         <div className="panel">
           <h2>تخصيص الشخصية</h2>
           <p className="muted" style={{ marginBottom: 10 }}>اسحب بالماوس على الشاشة لتدوير البطل ومشاهدته من كل الزوايا.</p>
-          <div className="row"><label>الشعر</label><div className="opts" id="optHair" /></div>
-          <div className="row"><label>لون الشعر</label><div className="opts" id="optHairColor" /></div>
-          <div className="row"><label>لون البشرة</label><div className="opts" id="optSkin" /></div>
-          <div className="row"><label>الدِرع / الزي</label><div className="opts" id="optCloth" /></div>
-          <div className="row"><label>لون الزخرفة</label><div className="opts" id="optCape" /></div>
+          <div className="row"><label>التاج / القرون</label><div className="opts" id="optHair" /></div>
+          <div className="row"><label>لون الزينة</label><div className="opts" id="optHairColor" /></div>
+          <div className="row"><label>لون القناع</label><div className="opts" id="optSkin" /></div>
+          <div className="row"><label>درع الحارس</label><div className="opts" id="optCloth" /></div>
+          <div className="row"><label>لون الطاقة</label><div className="opts" id="optCape" /></div>
           <div className="row"><label>الطول</label><input type="range" id="optHeight" min={85} max={120} defaultValue={100} /></div>
           <div className="menu"><button type="button" className="btn green" id="btnCustomDone">حفظ ورجوع</button></div>
         </div>
